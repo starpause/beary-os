@@ -2,9 +2,9 @@
 <h1 align="center">BearyOS</h1>
 <p align="center"><strong>Turn an old Android phone into a pocket companion.</strong></p>
 
-Why spend $300 on another gadget when your next little computer might already be in a drawer?
+Why spend $299 on a Muse Charm when you've already got an Android phone in a drawer?
 
-Our idea of a **Muse Charm killer** starts with a phone you already own. Keep your everyday phone for calls and messages. Give a spare Android a second life as a calm, comforting computer that sits on your desk or comes along in your pocket.
+We're building a **Muse Charm killer** out of the phone in your junk drawer. Keep your everyday phone for calls and messages. Give a spare Android a second life as a calm, comforting computer that sits on your desk or comes along in your pocket.
 
 <p align="center">
   <img src="pages/home.png" width="39%" alt="Beary Gal at home with the clock and shortcuts in Lora">
