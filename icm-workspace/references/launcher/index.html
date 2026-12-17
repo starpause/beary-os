@@ -17,7 +17,7 @@ small,.tag{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#99472f;tex
 p{color:#71574c}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:transparent;border:none;padding:0;touch-action:manipulation}
-button:hover{text-decoration:underline;text-underline-offset:3px}
+button:hover,button:active{box-shadow:inset 0 0 0 100px #ad75451c}
 button:focus-visible{outline:3px solid #20808b}
 nav{border-block:1px solid #d7ccbe;padding:12px 0;margin:18px 0 24px}
 nav button,header button{border-radius:25px;padding:8px 15px;font-weight:550;font-size:14px}
@@ -73,7 +73,7 @@ article p{font-size:14px}
 header a{font-size:14px;color:#73382c;margin:0 10px}
 .type main{max-width:1080px}
 .type .grid{grid-template-columns:repeat(3,1fr);gap:4%}
-.type .phone{--face:Georgia,"Times New Roman",serif;font-family:var(--face)}
+.type .phone{--face:Lora,Georgia,serif;font-family:var(--face)}
 .type .hand{--face:Gaegu,system-ui,sans-serif}
 .type .phone :is(.clock,.clock span,.panel h3,.panel .tag,.bubble text){font-family:var(--face)}
 .type .hand .clock{font-size:17cqw;line-height:.8;letter-spacing:-1cqw;font-weight:bold}
@@ -106,7 +106,7 @@ header a{font-size:14px;color:#73382c;margin:0 10px}
 .night .picking{background-size:100% 100%}
 .night .picker{background:#2a1d28;color:#ffdfbe}
 .night .picker p{color:#ead1bf}
-.panel .primary.item{background:#793c32}.panel label input{margin-top:3cqw}.panel .primary+p{margin-top:3cqw;font-size:4.3cqw}.panel .idea{overflow-wrap:anywhere}.panel .row h3{font-size:7cqw!important}.type #fontSwitch{background:#73382c;color:white}.restart,.reopen{color:#813b29;text-decoration:underline;font-size:14px}
+.panel .primary.item{background:#793c32}.panel label input{margin-top:3cqw}.panel .primary+p{margin-top:3cqw;font-size:4.3cqw}.panel .idea{overflow-wrap:anywhere}.panel .row h3{font-size:7cqw!important}.type #fontSwitch{background:#73382c;color:white}.restart,.reopen{color:#813b29;text-decoration:none;font-size:14px}
 @media(max-width:800px){.type .grid{grid-template-columns:repeat(2,minmax(0,320px));gap:28px 16px}.type article:first-child{grid-column:1/-1;width:min(320px,100%);justify-self:center}}
 @media(max-width:520px){.type .grid{grid-template-columns:minmax(0,340px)}}
 body.pixel{margin:0;background:#211b20}
@@ -117,6 +117,28 @@ body.pixel{margin:0;background:#211b20}
 .pixel.night #sample{background-size:100% 100%}
 .panel .demo{display:block;font:600 3.6cqw system-ui;color:inherit;opacity:.85;margin:0 0 3cqw}
 .pixel .panel p{font-size:4.9cqw;margin:2cqw 0;overflow-wrap:anywhere}.panel textarea{width:100%;border-radius:3cqw;padding:2cqw;font:inherit;background:transparent;color:inherit}
+@font-face{font-family:Lora;src:url(Lora-Regular.ttf) format("truetype");font-weight:400}
+@font-face{font-family:Lora;src:url(Lora-Bold.ttf) format("truetype");font-weight:700}
+.phone .panel .later,.panel .minor button{border:0;background:transparent;min-height:max(12cqw,44px);padding:2cqw;font-size:4.7cqw;font-weight:600}
+.panel .later,.panel>button.primary:not(.item){display:block;width:100%;margin:2cqw auto 0}
+.panel .minor{display:flex;align-items:center;justify-content:center;gap:2cqw;margin-top:1cqw}
+
+.panel .minor i{height:4cqw;border-left:1px solid currentColor;opacity:.45}
+.panel .agents{margin:3cqw 0}
+.panel .agents button{display:flex;align-items:center;justify-content:space-between;width:100%;margin:1.5cqw 0;font-weight:600}
+.panel .agents button[aria-pressed=true]{background:#fae3cb;color:#6f3323;border-color:#8d4831}
+.panel .agents button[aria-pressed=true]:after{content:"✓"}
+.phone .panel .demo{font:600 4cqw var(--face);letter-spacing:.04em;margin-bottom:2cqw}
+.phone .panel p,.panel details{font-size:4.6cqw;line-height:1.32;margin:2cqw 0}
+.hand .panel p,.hand .panel details,.hand .panel .later,.hand .panel .minor button{font-size:5.2cqw}
+.panel summary{cursor:pointer;padding:2cqw 0}
+.panel .mono{font-family:monospace}
+.panel .sample-photo{width:100%;max-height:25cqw;object-fit:contain}
+.panel .extras input{font-size:4cqw;min-height:0}
+.panel .row{margin-bottom:2cqw}
+.panel .row h3{flex:1}
+.panel .outcome,.panel .refs{overflow-wrap:anywhere;white-space:pre-wrap}
+.phone .panel .item.primary,.phone .panel .primary{font-weight:700}
 </style>
 <main>
 <header><div><small>BearyOS &nbsp; / &nbsp; Interaction study 01</small><h1>Finding your way home</h1></div>
@@ -127,7 +149,7 @@ body.pixel{margin:0;background:#211b20}
 </main>
 <script>
 const $=s=>document.querySelector(s)
-if(location.hash==='#pixel')document.body.classList.add('pixel')
+if(['#pixel','#empty'].includes(location.hash))document.body.classList.add('pixel')
 const typeMode=location.hash!=='#navigation'
 window.addEventListener('hashchange',()=>location.reload())
 let onboarding=true
@@ -139,10 +161,10 @@ if(typeMode){
  document.body.classList.add('type')
  $('small').textContent='BearyOS   /   Interaction study 02'
  $('h1').textContent='Make it yours'
- $('nav p').textContent='Tap Classic or Gaegu on the first phone. The others stay fixed.'
+ $('nav p').textContent='Tap Lora or Gaegu on the first phone. The others stay fixed.'
  $('header .tools').insertAdjacentHTML('afterbegin','<button id="fontSwitch">Change font</button>')
  $('#fontSwitch').onclick=()=>openPicker(false)
- $('.note').textContent='Select Use this style to try the AGY setup demo. Replay setup any time. Compare Classic and Gaegu on the other two. Tap the bubble to review a sample permission request. All data is fictional. Voice is simulated.'
+ $('.note').textContent='Select Use this style to try the agent setup demo. Replay setup any time. Compare Lora and Gaegu on the other two. Tap the bubble to review a sample permission request. All data is fictional. Voice is simulated.'
 }
 const paths={Apps:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Workshop:'M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2 M2 8h20v13H2z M2 12q10 5 20 0 M12 12v5',Search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',Mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11a7 7 0 1 0 14 0 M12 18v4',Timer:'M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M12 6V2 M9 2h6 M12 14l3-4',Weather:'M6 19a4 4 0 0 1-1-8 6 6 0 0 1 12-1 4.5 4.5 0 1 1 1 9z',Notes:'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h4'}
 const icon=k=>'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
@@ -169,33 +191,43 @@ function openPicker(first){
  onboarding=first;screen='Home';face=savedFace;picking=true;render()
  $('#sample').scrollIntoView({block:'nearest'})
 }
+const agents=['Claude','Codex','AGY']
+const fresh=location.hash==='#empty'
+const minor=(k,label)=>'<div class="minor">'+button(k,label)+'<i aria-hidden="true"></i>'+button('Home','Skip for now')+'</div>'
+function agentPanel(p,k){
+ const selected=p.dataset.agent||(!fresh?'AGY':'')
+ const options=agents.map(a=>'<button data-agent="'+a+'" aria-pressed="'+(a===selected)+'">'+a+'</button>').join('')
+ const note='<small class="demo">Simulation · No account access</small>'
+ const rows='<div class="agents">'+options+'</div>'
+ if(k==='Connect')return note+'<p>Start with one agent to build apps. Connect more later to share work across your plans.</p>'+
+ (fresh?'<p>No agents installed yet.</p>'+button('Install','Set up an agent','primary'):
+ '<div class="tag">Installed · Last used AGY</div>'+rows+button('Use','Use '+selected,'primary'))+
+ button('Custom','Add another agent','later')+minor('Missing','Setup help')
+ if(k==='Install')return note+'<p>Choose an agent to install. You’ll sign in with its provider.</p>'+rows+(selected?button('Sign in','Set up '+selected,'primary'):'')+minor('Missing','Setup help')
+}
 function panel(p,k){
  p.querySelector('.panel')?.remove()
  if(k==='Home')return
  let title=k,body='',back='Home'
- if(k==='Connect'){
- title='Connect an agent'
- body='<small class="demo">Demo · No account access</small>'+item('Check AGY','Antigravity · AGY','Already installed? Check it first.')+item('Other agents','Other agents','Codex and Claude')+button('Missing','Setup help')+' '+button('Home','Skip for now')
- }else if(k==='Other agents'){
- title=k;back='Connect'
- body='Codex and Claude launchers were found on the test phone. Sign-in is unverified. This demo only walks through AGY.'
- }else if(k==='Missing'){
- title='Setup help';back='Connect'
- body='Missing the terminal tools? Check the full Berrry environment first. If AGY is missing, install it separately. Return here to check again.'+item('Terminal help','Open Terminal guide','See the fallback steps')
- }else if(k==='Terminal help'){
- title='Terminal guide';back='Missing'
- body='Install the full environment in Berrry Terminal if needed. Check the AGY installer is available. Once installed, launch agy and follow the provider’s prompts. No commands run in this demo.'
- }else if(k==='Check AGY'){
- title='Check AGY';back='Connect'
- body='<small class="demo">Simulated outcomes</small>'+item('Start','Already signed in','Continue without reinstalling')+item('Sign in','Sign-in needed','Preview the provider step')+item('Missing','AGY missing','See setup help')
+ const agent=p.dataset.agent||'AGY'
+ if(k==='Connect'||k==='Install'){
+ title=k==='Connect'?'Connect an agent':'Choose an agent'
+ if(k==='Install')back='Connect'
+ body=agentPanel(p,k)
+ }else if(k==='Custom'||k==='Missing'){
+ title=k==='Custom'?'Add an agent':'Setup help';back='Connect'
+ body='<p>Use the full Berrry Terminal environment. Follow your provider’s Android setup instructions and sign in there. A new CLI may need an adapter for session history and approvals.</p><p>Never paste a password or token into this demo.</p>'+button('Connect','Back to agents','primary')
+ }else if(k==='Use'){
+ title='Use '+agent;back='Connect'
+ body='<small class="demo">Simulated sign-in result</small><p>In BearyOS this step would reuse an existing session where possible.</p>'+button('Start','Already signed in','primary')+button('Sign in','Sign-in needed','later')
  }else if(k==='Sign in'){
- title='Sign in with Google';back='Connect'
- body='Complete sign-in with the provider, then return to BearyOS. This preview never asks for a password or code.'+actions('Canceled','Simulate success')
+ title='Sign in to '+agent;back='Connect'
+ body='<p>Follow the provider’s prompts, then return here. This preview does not connect to an account.</p>'+actions('Canceled','Simulate success')
  }else if(k==='Canceled'){
- title='Sign-in paused';back='Connect';body='Nothing was connected. You can try again later from Settings.'+actions('Home','Sign in')
+ title='Sign-in paused';back='Connect';body='Nothing was connected. Try again later from Settings.'+actions('Home','Sign in')
  }else if(k==='Start'||k==='Simulate success'){
  title='What will you make?'
- body='<small class="demo">AGY · Simulated connection</small>'+item('Build an app','Build an app','Start with an idea, like a tea timer.')+item('Customize BearyOS','Customize BearyOS','Change how your phone looks or works.')+button('Home','Maybe later','later')
+ body='<small class="demo">'+agent+' · Simulated connection</small>'+item('Build an app','Build an app','Start with an idea, like a tea timer.')+item('Customize BearyOS','Customize BearyOS','Change how your phone looks or works.')+button('Home','Maybe later','later')
 
  }else if(k==='Build an app'||k==='Customize BearyOS'){
  title=k;back='Start'
@@ -203,16 +235,16 @@ function panel(p,k){
  body='<label>'+(app?'What should your app do?':'What would you change?')+'<input aria-label="Idea" placeholder="'+(app?'Time each steep of my tea':'Show the weather by the clock')+'"></label>'+button('Plan','Preview my idea','primary')+'<p>Practice only. No agent is connected.</p>'
  }else if(k==='Plan'){
  title='One question';back=p.dataset.path
- body='<b class="idea"></b><label>How will you know it works?<textarea rows="3" placeholder="For example, it rings even with the screen off."></textarea></label>'+button('Brief','Review brief','primary')
+ body='<b class="idea"></b><label>How will you know it works?<textarea rows="3" placeholder="For example, it rings even with the screen off."></textarea></label><details class="extras"><summary>Add references (optional)</summary><label>Any examples? What should we borrow or avoid?<textarea rows="2" placeholder="An app name, link or quick note"></textarea></label><label>Photo or sketch<input type="file" accept="image/*"></label><p>Local preview only. Nothing is uploaded.</p><img class="sample-photo" hidden alt="Sketch preview"></details>'+button('Brief','Review brief','primary')
  }else if(k==='Brief'){
  title='Review brief';back='Plan'
- body='<small class="demo">Draft only · No work started</small><b class="kind"></b><p class="idea"></p><b>Done when</b><p class="outcome"></p>'+button('Home','Done')
+ body='<small class="demo">Draft only · No work started</small><b class="kind"></b><p class="idea"></p><b>Done when</b><p class="outcome"></p><div class="examples" hidden><b>References</b><p class="refs"></p><img class="sample-photo" hidden alt="Sketch preview"></div><p>Next, agree on a plan, build in steps and check the result.</p>'+button('Home','Done','primary')
  }else if(k==='BearyOS Settings'){
  title=k;back='Apps'
- body=item('Appearance','Appearance','Lettering and preview')+item('Connect','Agents','Connect or check AGY · Demo')
+ body=item('Appearance','Appearance','Lettering and preview')+item('Connect','Agents','Manage agents · Demo')
  }else if(k==='Appearance'){
  title=k;back='BearyOS Settings'
- body=item('Lettering','Lettering',face==='hand'?'Gaegu':'Classic')
+ body=item('Lettering','Lettering',face==='hand'?'Gaegu':'Lora')
  }else if(k==='Ask'||k==='Transcript'){
  title='Ask Beary Gal';body='<input aria-label="Message" placeholder="What do you need?" value="'+(k==='Transcript'?'Set a tea timer':'')+'">'+actions('Voice','Preview')
  }else if(k==='Voice'){
@@ -230,6 +262,27 @@ function panel(p,k){
  }
  const el=document.createElement('section');el.className='panel'
  el.innerHTML='<div class="row"><h3>'+title+'</h3>'+button(back,'← '+back)+'</div>'+body;p.append(el)
+ if(k==='Plan'||k==='Brief'){
+ const thumb=el.querySelector('.sample-photo')
+ const show=()=>{thumb.hidden=!p.photo;if(p.photo)thumb.src=p.photo}
+ show()
+ if(k==='Plan'){
+ const extra=el.querySelector('.extras')
+ extra.open=!!(p.photo||p.notes)
+ extra.querySelector('textarea').value=p.notes||''
+ extra.querySelector('input').onchange=e=>{
+ const file=e.target.files[0]
+ if(!file||!file.type.startsWith('image/'))return
+ if(p.photo)URL.revokeObjectURL(p.photo)
+ p.photo=URL.createObjectURL(file);show()
+ }
+ extra.appendChild(document.createElement('button')).textContent='Remove photo'
+ extra.lastChild.onclick=()=>{if(p.photo)URL.revokeObjectURL(p.photo);p.photo=null;extra.querySelector('input').value='';show()}
+ }else{
+ el.querySelector('.examples').hidden=!(p.notes||p.photo)
+ el.querySelector('.refs').textContent=p.notes||''
+ }
+ }
  if(k==='Start'||k==='Simulate success')el.querySelector('.item').classList.add('primary')
  if(k==='Build an app'||k==='Customize BearyOS'){p.dataset.path=k;el.querySelector('input').value=p.dataset[k==='Build an app'?'app':'custom']||''}
  if(k==='Brief'){el.querySelector('.kind').textContent=p.dataset.path;el.querySelector('.outcome').textContent=p.dataset.outcome}
@@ -260,19 +313,29 @@ function wire(p,i){
  p.onclick=e=>{
  if(held&&e.detail){held=false;return}
  if(p.querySelector(".panel") && !e.target.closest(".panel")){panel(p,"Home");return}
- const k=e.target.closest('button')?.dataset.go
+ const target=e.target.closest('button')
+ if(target?.dataset.agent){
+ p.dataset.agent=target.dataset.agent
+ panel(p,fresh?'Install':'Connect')
+ return
+ }
+ const k=target?.dataset.go
  if(!k && e.target===p){panel(p,'Home');return}
  if(k==='Lettering'){openPicker(false);return}
  if(k==='Brief'){
  const input=p.querySelector('textarea')
  if(!input.value.trim()){input.focus();return}
- p.dataset.outcome=input.value.trim()
+ p.dataset.outcome=input.value.trim();p.notes=p.querySelector('.extras textarea').value.trim()
  }
  if(k==='Plan'&&p.querySelector('input')){
  const input=p.querySelector('input')
  if(!input.value.trim()){input.focus();return}
  const slot=p.dataset.path==='Build an app'?'app':'custom'
- if(p.dataset[slot]!==input.value.trim())delete p.dataset.outcome
+ if(p.dataset[slot]!==input.value.trim()||p.activeSlot!==slot){
+ delete p.dataset.outcome;p.notes='';p.activeSlot=slot
+ if(p.photo)URL.revokeObjectURL(p.photo)
+ p.photo=null
+ }
  p.dataset[slot]=input.value.trim()
  }
  if(k==='Preview'){const msg=p.querySelector('input').value.trim();panel(p,'Preview');p.querySelector('.result').textContent=msg||'Type a request first';return}
@@ -285,7 +348,7 @@ function setup(){
  p.innerHTML=home(3)
  if(picking)p.querySelector(".bubble").disabled=true
  if(!picking){wire(p,3);panel(p,screen);return}
- p.innerHTML+='<section class="picker"><h3>Pick your lettering</h3><p>Tap a style to preview it here.</p><p>BearyOS Settings → Appearance</p><div><button data-face="classic">Classic</button><button data-face="hand">Gaegu</button></div><button class="primary">Use this style</button><button class="later">Maybe later</button></section>'
+ p.innerHTML+='<section class="picker"><h3>Pick your lettering</h3><p>Tap a style to preview it here.</p><p>BearyOS Settings → Appearance</p><div><button data-face="classic">Lora</button><button data-face="hand">Gaegu</button></div><button class="primary">Use this style</button><button class="later">Maybe later</button></section>'
  p.onpointerdown=p.onpointerup=p.onpointermove=p.onpointercancel=p.onclick=null
  const choose=v=>{
  face=v;p.classList.toggle('hand',v==='hand')
@@ -307,7 +370,7 @@ function render(){
  $('#night').setAttribute('aria-pressed',dark);$('#quota').setAttribute('aria-pressed',hud)
  $('#tabs').innerHTML=(typeMode?screens.slice(0,5):screens).map(s=>'<button aria-pressed="'+(screen===s)+'">'+s+'</button>').join('')
  if(typeMode){
- $('#board').innerHTML='<article><div id="sample"></div><h2>Your preview</h2><button class="reopen">Change font</button> · <button class="restart">Replay setup</button></article>'+['Classic','Gaegu'].map((label,i)=>'<article><div class="phone '+(i?'hand':'')+'">'+home(3)+'</div><h2>'+label+'</h2><p>'+(i?'Handwritten · Gaegu':'Serif · Georgia or device fallback')+'</p></article>').join('')
+ $('#board').innerHTML='<article><div id="sample"></div><h2>Your preview</h2><button class="reopen">Change font</button> · <button class="restart">Replay setup</button></article>'+['Lora','Gaegu'].map((label,i)=>'<article><div class="phone '+(i?'hand':'')+'">'+home(3)+'</div><h2>'+label+'</h2><p>'+(i?'Handwritten · Gaegu':'Serif · Lora')+'</p></article>').join('')
  $('.reopen').onclick=()=>openPicker(false)
  $('.restart').onclick=()=>openPicker(true)
  setup()

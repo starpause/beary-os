@@ -44,6 +44,8 @@ Copyright notices are preserved in the vendored files; `ws` ships its own
 
 ### BearyOS launcher design study
 
+[Lora Regular](https://fonts.gstatic.com/s/lora/v37/0QI6MX1D_JOuGQbT0gvTJPa787weuyJG.ttf) and [Lora Bold](https://fonts.gstatic.com/s/lora/v37/0QI6MX1D_JOuGQbT0gvTJPa787z5vCJG.ttf) from Google Fonts, copyright 2011 The Lora Project Authors. Unmodified TrueType files in `icm-workspace/references/launcher/` under the [SIL Open Font License 1.1](icm-workspace/references/launcher/Lora-OFL.txt), with reserved font name Lora.
+
 [Gaegu Regular](https://fonts.gstatic.com/s/gaegu/v23/TuGfUVB6Up9NU6ZL.ttf) and [Gaegu Bold](https://fonts.gstatic.com/s/gaegu/v23/TuGSUVB6Up9NU573jvw7.ttf) from Google Fonts, copyright 2018 The Gaegu Project Authors. The unmodified TrueType files in `icm-workspace/references/launcher/` are used for offline design previews under the [SIL Open Font License 1.1](icm-workspace/references/launcher/Gaegu-OFL.txt).
 
 ### Fonts vendored under `testbed/fonts/`
