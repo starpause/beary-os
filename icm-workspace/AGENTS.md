@@ -8,6 +8,7 @@ This is the fork's planning workspace. Read [upstream instructions](../CLAUDE.md
 | Understand the product | [Intent](records/VISION.md) |
 | Answer discovery questions | [Interview](records/Q0.md) |
 | Add character animations | [Local reference folder](references/muse/CONTEXT.md) |
+| Compare Muse references and proposed poses | [Study](records/A1.md) and [states](records/D5.md) |
 | Review character gestures | [D3](records/D3.md) |
 | Review agent setup, quotas and permissions | [D4](records/D4.md) |
 | Locate UI boundaries | [Architecture audit](records/A0.md) |
