@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BearyOS · Launcher studies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f2e9;color:#402d29;font:15px/1.42 system-ui,sans-serif}
+main{width:min(1240px,94%);margin:32px auto}
+header,nav,.row,.tools,.side{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,nav,.row{justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.clock{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(30px,4vw,50px);letter-spacing:-1.5px}
+h2{font-size:24px;margin:12px 0 3px}
+small,.tag{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#99472f;text-transform:uppercase}
+p{color:#71574c}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:none;padding:0;touch-action:manipulation}
+button:hover{text-decoration:underline;text-underline-offset:3px}
+button:focus-visible{outline:3px solid #20808b}
+nav{border-block:1px solid #d7ccbe;padding:12px 0;margin:18px 0 24px}
+nav button,header button{border-radius:25px;padding:8px 15px;font-weight:550;font-size:14px}
+header button{border:1px solid #c4b19e}
+button[aria-pressed=true],.primary{background:#73382c;color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,32px)}
+.phone{position:relative;aspect-ratio:1/2;overflow:hidden;border-radius:10cqw;box-shadow:0 8px 16px #50382018,0 0 0 1px #56352923;background:url(../beary-gal/window-v2.png) left center/200% 100%;font-size:5cqw;user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
+article{container-type:inline-size;min-width:0}
+.night .phone{background:url(../beary-gal/night-v4.png) center/cover;color:#ffda9f}
+.clock{position:absolute;top:10%;width:100%;text-align:center;font-size:14cqw;letter-spacing:-.6cqw;line-height:1}
+.clock{transform:translateX(-6%)}.night .hud,.night .search,.night .appsbar svg{color:#ffda9f;background:#372235}.clock span{display:block;font:550 4.1cqw system-ui;letter-spacing:.1cqw;margin-top:2cqw}
+.hud{position:absolute;top:22%;left:25%;width:50%;background:#fff8e4c9;color:#593d31;font-size:4cqw;padding:1.5cqw;border-radius:8cqw}
+.bear{position:absolute;top:35%;left:16%;width:70%;height:46%;border-radius:40%}
+.bear{touch-action:none}.bear:active{background:#fff1c326}
+.bubble{position:absolute;right:4%;top:25%;width:29%;height:14%;z-index:2}
+.bubble svg{width:100%;height:100%}
+.dock{position:absolute;bottom:3%;left:6%;width:88%;display:flex;align-items:center;justify-content:space-evenly;gap:2cqw}
+.dock button{font-size:4.7cqw;font-weight:600;min-height:14cqw;display:flex;align-items:center;justify-content:center;gap:1.6cqw}
+.dock svg,.icon{width:6cqw;height:6cqw;flex-shrink:0}
+.hint{position:absolute;left:25%;width:50%;font-size:4.3cqw;font-weight:600;min-height:12cqw}
+.hint.up{bottom:1%}.hint.down{top:1%}
+.object{position:absolute;bottom:11%;width:25%;filter:drop-shadow(0 3px 2px #29171133)}
+.object svg{width:100%;height:auto}
+.objects .books{left:1.5%}.objects .book{right:1.5%}
+.appsbar{bottom:9%;gap:0}
+.appsbar button{flex-direction:column;font-size:3.9cqw;gap:1cqw}
+.appsbar svg{background:#fff2da;padding:2.6cqw;border-radius:50%;color:#803d28;width:12cqw;height:12cqw}
+.appsbar+.dock{bottom:1.4%}.search{background:#fff9edee;color:#4c362e;border-radius:10cqw;width:100%;padding:0 5cqw;justify-content:space-between!important}
+.search span{margin-right:auto;font-weight:400}
+.labelled button{flex:1}
+ .phone:has(.panel)::after{content:"";position:absolute;inset:0;background:#33203440;backdrop-filter:blur(6px);z-index:4}.panel{position:absolute;bottom:0;left:0;width:100%;padding:6cqw;background:#fff9ef;color:#452e25;border-radius:9cqw 9cqw 0 0;max-height:93%;overflow:auto;z-index:5;box-shadow:0 -4px 30px #43221924;touch-action:pan-y;user-select:text}
+.night .panel p{color:#ffe2ba}.night .panel{background:#291f2b;color:#ffe2ba}
+.panel h3{font-size:8cqw}
+.panel .row{margin-bottom:4cqw}
+.panel button,.panel input{border:1px solid #b8997e88;border-radius:5cqw;padding:3cqw;font-size:4.9cqw;min-height:14cqw}
+.panel input{width:100%;background:transparent;margin-bottom:2cqw}
+.panel .item{display:flex;width:100%;text-align:left;align-items:center;gap:3cqw;margin:2cqw 0}
+.panel .item span{flex:1}
+.panel b,.panel em{display:block;font-style:normal}
+.panel em{font-size:4.3cqw;opacity:.82}
+.panel .row button{border:0;font-size:4.3cqw;padding:1cqw}
+.panel .tag{font-size:3.8cqw;color:inherit;letter-spacing:.25cqw;margin-top:4cqw}
+.panel .action{display:flex;gap:2cqw;margin-top:3cqw}
+.action button{flex:1}
+progress{width:100%;accent-color:#a3543e}
+.note{margin-top:28px;padding:16px 0;border-top:1px solid #d7ccbe}
+article p{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,330px));justify-content:center;row-gap:26px}}
+@media(max-width:550px){.grid{grid-template-columns:minmax(0,330px)}nav button,header button{padding:6px 9px}.tools{gap:3px}main{margin-top:16px}}
+</style>
+<main>
+<header><div><small>BearyOS &nbsp; / &nbsp; Interaction study 01</small><h1>Finding your way home</h1></div>
+<div class="tools"><button id="night" aria-pressed="false">Night</button><button id="quota" aria-pressed="false">Show quota</button><button id="reset">Reset</button></div></header>
+<nav><div id="tabs" class="tools"></div><p>Try each phone or select Tour to see all four destinations.</p></nav>
+<div id="board" class="grid"></div>
+<p class="note">Tap Beary Gal to type or hold to preview voice input. The numbered bubble opens pending requests. Try finding a timer, then check a build. All data is fictional. No recording, permissions, installations or agent actions occur.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const paths={Apps:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Workshop:'M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2 M2 8h20v13H2z M2 12q10 5 20 0 M12 12v5',Search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',Mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11a7 7 0 1 0 14 0 M12 18v4',Timer:'M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M12 6V2 M9 2h6 M12 14l3-4',Weather:'M6 19a4 4 0 0 1-1-8 6 6 0 0 1 12-1 4.5 4.5 0 1 1 1 9z',Notes:'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h4'}
+const icon=k=>'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
+const bookArt='<svg viewBox="0 0 90 90" fill="#c47253" stroke="#643f33" stroke-width="2.4" stroke-linejoin="round"><g transform="rotate(13 45 45)"><rect x="15" y="10" width="59" height="71" rx="6" fill="#ffedc9"/><rect x="15" y="6" width="59" height="69" rx="6"/><path d="M26 6v69M62 6v68"/><path fill="#ffe1a7" d="M44 22l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z"/></g></svg>'
+const shelf='<svg viewBox="0 0 90 90" stroke="#684331" stroke-width="2.5" stroke-linejoin="round"><rect x="5" y="68" width="80" height="9" rx="3" fill="#cd8a58"/><rect x="10" y="21" width="16" height="47" rx="3" fill="#83a692"/><rect x="26" y="11" width="18" height="57" rx="3" fill="#d77453"/><rect x="44" y="27" width="12" height="41" rx="3" fill="#f6c76c"/><path fill="#97aec2" d="M55 18l14-4 13 50-14 4z"/><path stroke="#ffe4b7" d="M13 31h10M29 20h12M29 56h12M62 29l10-3"/></svg>'
+const styles=[['Swipe','Follow the edge hints. Swipe up for Apps or down for Workshop. The hints also accept taps.'],['Room','Tap the books for Apps and the notebook for Workshop. The scene carries the navigation.'],['Dock','Search, two suggested apps and two fixed destinations. Try Day and Night to change the suggestions.'],['Quiet shortcuts','Two fixed, named targets at the bottom. Swipe shortcuts still work. Search lives inside Apps.']]
+const screens=['Home','Ask','Attention','Apps','Workshop','Tour']
+let dark=false,hud=false,screen='Home'
+function button(name,html,cls=''){return '<button class="'+cls+'" data-go="'+name+'" aria-label="'+name+'">'+html+'</button>'}
+function home(i){
+ const fixed=['Apps','Workshop'].map(k=>button(k,icon(k)+k)).join('')
+ const choices=[button('Workshop','Workshop ﹀','hint down')+button('Apps','︿ Apps','hint up'),
+ '<div class="objects">'+button('Apps',shelf,'object books')+button('Workshop',bookArt,'object book')+'</div>',
+ '<div class="dock appsbar">'+[dark?'Notes':'Weather','Timer','Apps','Workshop'].map(k=>button(k,icon(k)+k)).join('')+'</div><div class="dock">'+button('Search',icon('Search')+'<span>Search apps</span>','search')+'</div>',
+ '<div class="dock labelled">'+fixed+'</div>']
+ const bubble='<svg viewBox="0 0 92 90"><g fill="#fff3da" stroke="#653c2d" stroke-width="2.5"><path d="M18 53Q-3 43 13 26Q10 12 29 12Q40 -3 58 10Q76 7 78 25Q98 40 80 52Q79 66 60 66Q46 79 33 65Q17 68 18 53Z"/><circle cx="20" cy="74" r="5"/><circle cx="10" cy="85" r="2"/></g><text x="46" y="52" font-size="42" font-family="Georgia" text-anchor="middle" fill="#633827">3</text></svg>'
+ return '<div class="clock">'+(dark?'9:42':'8:16')+'<span>Thu, Dec 17</span></div>'+(hud?button('Workshop','64% left · 2h','hud'):'')+button('Ask','','bear')+button('Attention',dark?'':bubble,'bubble')+choices[i]
+}
+const item=(key,a,b)=>button(key,'<span><b>'+a+'</b><em>'+b+'</em></span>›','item')
+const requests=[['Rain journal','Which view opens first?','Calendar','Timeline'],['Pocket radio','Allow access to this project folder?','Allow once','Deny'],['Tea timer','Choose the finish cue','Chime','Silent']]
+const apps=[['Timer','Berrry · Start a countdown'],['Weather','Berrry · Today and tomorrow'],['Notes','Berrry · Capture an idea'],['Maps','Android · Open installed app']]
+const actions=(a,b)=>'<div class="action">'+button(a,a)+button(b,b,'primary')+'</div>'
+function panel(p,k){
+ p.querySelector('.panel')?.remove()
+ if(k==='Home')return
+ let title=k,body='',back='Home'
+ if(k==='Ask'||k==='Transcript'){
+ title='Ask Beary Gal';body='<input aria-label="Message" placeholder="What do you need?" value="'+(k==='Transcript'?'Set a tea timer':'')+'">'+actions('Voice','Preview')
+ }else if(k==='Voice'){
+ title='Listening…';body='Voice preview · Microphone off'+actions('Cancel','Transcript')
+ }else if(k==='Attention'){
+ title='Needs you · 3';body=requests.map(([a,b])=>item(a,a,b)).join('')
+ }else if(requests.some(r=>r[0]===k)){
+ const [,q,a,b]=requests.find(r=>r[0]===k);back='Attention';body=q+actions(a,b)
+ }else if(k==='Apps'||k==='Search'){
+ title='Apps';body='<input type="search" placeholder="Search apps" aria-label="Search apps">'+apps.map(([a,b])=>item(a,a,b)).join('')+'<div class="missing" hidden>No installed match. Research Play Store options before choosing.'+actions('Play Store','Create app')+'</div>'
+ }else if(k==='Workshop'){
+ body='<div class="tag">Building · 2 of 4 steps</div>'+item('Rain journal','Rain journal','Codex · Waiting for you')+'<div class="tag">Allowance left</div>Codex · 64%<progress value="64" max="100"></progress>Claude · 32%<progress value="32" max="100"></progress><div class="tag">Next up</div>'+item('Tea timer','Tea timer','Choose a sound')+item('Pocket radio','Pocket radio','Permission needed')
+ }else{
+ title='Preview';body='<b class="result"></b><p>Simulation only. No changes made.</p>'
+ }
+ const el=document.createElement('section');el.className='panel'
+ el.innerHTML='<div class="row"><h3>'+title+'</h3>'+button(back,'← '+back)+'</div>'+body;p.append(el)
+ if(el.querySelector('.result'))el.querySelector('.result').textContent=k
+ const field=el.querySelector('input')
+ if(field?.type==='search')field.oninput=()=>{for(const b of el.querySelectorAll('.item'))b.hidden=!b.dataset.go.toLowerCase().includes(field.value.trim().toLowerCase());el.querySelector('.missing').hidden=!!el.querySelector('.item:not([hidden])')}
+ if(k==='Search'||k==='Ask'||k==='Transcript')field.focus({preventScroll:true})
+}
+function wire(p,i){
+ let down,t,held=false
+ p.oncontextmenu=e=>e.preventDefault()
+ p.onpointerdown=e=>{
+ if(e.target.closest('.panel'))return
+ down=e.clientY; held=false
+ if(e.target.closest('.bear'))t=setTimeout(()=>{held=true;panel(p,'Voice')},500)
+ }
+ p.onpointermove=e=>{if(Math.abs(e.clientY-down)>10)clearTimeout(t)}
+ p.onpointercancel=()=>{clearTimeout(t);down=undefined}
+ p.onpointerup=e=>{
+ clearTimeout(t)
+ if(down===undefined)return
+ const y=e.clientY-down;down=undefined
+ if(held)panel(p,'Transcript')
+ else if(Math.abs(y)>42&&(i===0||i===3)){held=true;panel(p,y<0?'Apps':'Workshop')}
+ }
+ p.onclick=e=>{
+ if(held&&e.detail){held=false;return}
+ if(p.querySelector(".panel") && !e.target.closest(".panel")){panel(p,"Home");return}
+ const k=e.target.closest('button')?.dataset.go
+ if(!k && e.target===p){panel(p,'Home');return}
+ if(k)panel(p,k==='Cancel'?'Ask':k==='Preview'?(p.querySelector('input').value.trim()||'Type a request first'):k)
+ }
+}
+function render(){
+ document.body.classList.toggle('night',dark)
+ $('#night').setAttribute('aria-pressed',dark);$('#quota').setAttribute('aria-pressed',hud)
+ $('#tabs').innerHTML=screens.map(s=>'<button aria-pressed="'+(screen===s)+'">'+s+'</button>').join('')
+ $('#board').innerHTML=styles.map(([name,desc],i)=>'<article><div class="phone">'+home(i)+'</div><h2>'+String.fromCharCode(65+i)+' · '+name+'</h2><p>'+desc+'</p></article>').join('')
+ document.querySelectorAll('.phone').forEach((p,i)=>{wire(p,i);panel(p,screen==='Tour'?screens[i+1]:screen)})
+}
+$('#tabs').onclick=e=>{if(e.target.tagName==='BUTTON'){screen=e.target.textContent;render()}}
+$('#night').onclick=()=>{dark=!dark;render()}
+$('#quota').onclick=()=>{hud=!hud;render()}
+$('#reset').onclick=()=>{hud=dark=false;screen='Home';render()}
+render()
+</script>
+</html>
