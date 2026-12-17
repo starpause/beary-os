@@ -14,6 +14,7 @@ Imagegen concept studies, 2026-12-17. Use the original character for the first s
 
 4. [Android window seat v2](window-v2.png) — soften the scenery into pale washes, remove props and patterns, keep the foreground linework and approximately the same scale. Preserve open sky for a possible quota display. Hide both tails.
 5. [Android night v3](night-v3.png) — standalone night portrait based on the right half of v2. Keep daytime unchanged. Deep indigo sky, plum seat and curtains, warm face and amber count. Mean linear Rec. 709 luminance fell from 0.535 to 0.022 across the artwork (ImageMagick, white = 1). Check the eyes and count on a dim Pixel 8 in darkness before choosing final levels.
+6. [Android night v4](night-v4.png) — warm lamplight on Beary Gal and the cushion. Mean linear luminance rose from 0.022 to 0.064 while the top quarter stayed near 0.0064. Compare the face and count with v3 on the same phone at the same brightness.
 
 ## Character rule
 In a front-facing seated pose the body hides the tail, even with the head tilted. Only show a glimpse when the torso turns far enough toward a three-quarter view. Earlier v1 drawings are historical references for expression and composition only.
