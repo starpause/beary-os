@@ -39,3 +39,9 @@ Give the optional references row a disclosure triangle, a bold action and a quie
 ## Finding help
 
 Keep Tutorial in Apps, pinned until explicit completion. Skipping agent setup is independent of tutorial completion. When Workshop has no connection, make agent setup the direct primary action. Never require the tutorial first. Show an existing installation when available. Keep Tutorial available for later review.
+
+## Pixel review · 2026-12-17
+
+Keep Gaegu and Lora. Avoid contractions in authored interface copy and rephrase awkward possessives when possible. Preserve user input verbatim. Use hover decoration only on devices with hover support.
+
+Label the back arrow with the previous step. Android Back follows that same route after the keyboard closes. Keep the selected agent when returning to Choose. After a successful connection return to Workshop instead of replaying authentication. Home and Skip remain explicit exits.

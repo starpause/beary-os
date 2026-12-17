@@ -23,7 +23,7 @@ adb -d shell am start -W -n com.beary.os/.MainActivity
 
 1. Pick lettering, then skip agent setup. Open Apps. Tutorial should appear first until finished and remain available afterward.
 2. Open Workshop. Set up an agent should lead to a simulated sign-in without asking for credentials. Try a sample idea and review its brief.
-3. Press Back from a panel to reach the scene and again to exit. Reopen BearyOS. Expect the saved lettering and a disconnected Workshop.
+3. Press Back to retrace the panels one step at a time. From the scene, Back exits. Reopen BearyOS. Expect the saved lettering and a disconnected Workshop.
 4. Check that Home still opens the previous Android launcher. To remove only this preview and its preferences, uninstall BearyOS (com.beary.os).
 
 See [D7](../../icm-workspace/records/D7.md) for results and the remaining full engine work.

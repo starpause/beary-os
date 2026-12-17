@@ -5,6 +5,11 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.*;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
 import java.io.IOException;
 
 public final class MainActivity extends Activity {
@@ -53,7 +58,27 @@ public final class MainActivity extends Activity {
                 return true;
             }
         });
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams params = getWindow().getAttributes();
+            params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(params);
+        }
+        if (Build.VERSION.SDK_INT >= 30) {
+            // Draw behind the camera cutout. Only the keyboard needs layout space.
+            getWindow().setDecorFitsSystemWindows(false);
+            page.setOnApplyWindowInsetsListener((view, insets) -> {
+                int keyboard = insets.getInsets(WindowInsets.Type.ime()).bottom;
+                android.view.ViewGroup.MarginLayoutParams layout =
+                        (android.view.ViewGroup.MarginLayoutParams) view.getLayoutParams();
+                if (layout.bottomMargin != keyboard) {
+                    layout.bottomMargin = keyboard;
+                    view.setLayoutParams(layout);
+                }
+                return WindowInsets.CONSUMED;
+            });
+        }
         setContentView(page);
+        hideSystemBars();
         page.loadUrl("https://preview.invalid/launcher/index.html#empty");
     }
 
@@ -64,6 +89,23 @@ public final class MainActivity extends Activity {
             pending.onReceiveValue(uri != null && "content".equals(uri.getScheme()) ? new Uri[]{uri} : null);
             pending = null;
         }
+    }
+
+    private void hideSystemBars() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller == null) return;
+            controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            controller.hide(WindowInsets.Type.systemBars());
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
+        }
+    }
+
+    @Override public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        if (focused) hideSystemBars();
     }
 
     @Override public void onBackPressed() {

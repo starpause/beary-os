@@ -17,7 +17,8 @@ small,.tag{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#99472f;tex
 p{color:#71574c}
 button,input{font:inherit;color:inherit}
 button,summary{-webkit-tap-highlight-color:#ac724222}button{cursor:pointer;background:transparent;border:none;padding:0;touch-action:manipulation}
-button:hover,button:active{box-shadow:inset 0 0 0 100px #ad75451c}
+@media (hover:hover){button:hover{box-shadow:inset 0 0 0 100px #ad75451c}}
+button:active{box-shadow:inset 0 0 0 100px #ad75451c}
 button:focus-visible{outline:3px solid #20808b}
 nav{border-block:1px solid #d7ccbe;padding:12px 0;margin:18px 0 24px}
 nav button,header button{border-radius:25px;padding:8px 15px;font-weight:550;font-size:14px}
@@ -83,7 +84,7 @@ header a{font-size:14px;color:#73382c;margin:0 10px}
 .type .hand .panel h3{font-size:9cqw;font-weight:bold}
 .type .hand .bubble text{font-weight:bold;font-size:52px}
 .type .labelled button{border-radius:5cqw}
-.type .labelled button:hover{background:#fff3}
+@media (hover:hover){.type .labelled button:hover{background:#fff3}}
 .picker{position:absolute;inset:auto 0 0;padding:5cqw 5cqw 6cqw;background:#fffbf2;color:#4a3026;border-radius:7cqw 7cqw 0 0;font:4.4cqw/1.25 var(--face);z-index:6;box-shadow:0 -2px 12px #4b210e12}
 .picker h3{font:6.6cqw/1.2 var(--face);text-align:center}.hand .picker h3{font-weight:bold;font-size:7.5cqw}
 .picker p{text-align:center;font-size:4.3cqw;margin-top:1cqw}
@@ -224,48 +225,59 @@ function agentPanel(p,k){
  (fresh&&!connected?'<p>No agents installed yet.</p>'+button('Install','Set up an agent','primary'):
  '<div class="tag">Installed · Last used '+(connected||'AGY')+'</div>'+rows+button('Use','Use '+selected,'primary'))+
  button('Custom','Add another agent','later')+minor('Missing','Setup help')
- if(k==='Install')return note+'<p>Choose an agent to install. You’ll sign in with its provider.</p>'+rows+(selected?button('Sign in','Set up '+selected,'primary'):'')+minor('Missing','Setup help')
+ if(k==='Install')return note+'<p>Choose an agent to install. Then sign in with the provider.</p>'+rows+(selected?button('Sign in','Set up '+selected,'primary'):'')+minor('Missing','Setup help')
 }
 function panel(p,k){
  p.querySelector('.panel')?.remove()
- if(k==='Home')return
- let title=k,body='',back='Home'
+ // Each comparison phone has its own route. Repainting a selection or
+ // retrying sign-in must not add another copy of that step to Back.
+ if(k==='Home'){p.route=[];return}
+ if(k==='Simulate success')k='Start'
+ if(k==='Start')p.route=['Workshop']
+ const route=p.route||(p.route=[])
+ const index=route.indexOf(k)
+ if(index>=0)route.length=index
+ const back=route[route.length-1]||'Home'
+ const label=({Install:'Choose',Use:'Use '+(p.dataset.agent||connected||'AGY'),Missing:'Help',
+   'BearyOS Settings':'Settings',Plan:'Question',Start:'Projects',Attention:'Requests',
+   'Build an app':'Idea','Customize BearyOS':'Idea'})[back]||back
+ route.push(k)
+ let title=k,body=''
  const agent=p.dataset.agent||connected||'AGY'
  if(k==='Connect'||k==='Install'){
  title=k==='Connect'?'Connect an agent':'Choose an agent'
- if(k==='Install')back='Connect'
  body=agentPanel(p,k)
  }else if(k==='Custom'||k==='Missing'){
- title=k==='Custom'?'Add an agent':'Setup help';back='Connect'
- body='<p>Use the full Berrry Terminal environment. Follow your provider’s Android setup instructions and sign in there. A new CLI may need an adapter for session history and approvals.</p><p>Never paste a password or token into this demo.</p>'+button('Connect','Back to agents','primary')
+ title=k==='Custom'?'Add an agent':'Setup help'
+ body='<p>Use the full Berrry Terminal environment. Follow the Android setup instructions from your provider and sign in there. A new CLI may need an adapter for session history and approvals.</p><p>Never paste a password or token into this demo.</p>'+button(back,'Back to '+label,'primary')
  }else if(k==='Use'){
- title='Use '+agent;back='Connect'
+ title='Use '+agent
  body='<small class="demo">Simulated sign-in result</small><p>In BearyOS this step would reuse an existing session where possible.</p>'+button('Start','Already signed in','primary')+button('Sign in','Sign-in needed','later')
  }else if(k==='Sign in'){
- title='Sign in to '+agent;back='Connect'
- body='<p>Follow the provider’s prompts, then return here. This preview does not connect to an account.</p>'+actions('Canceled','Simulate success')
+ title='Sign in to '+agent
+ body='<p>Follow the prompts from the provider, then return here. This preview does not connect to an account.</p>'+actions('Canceled','Simulate success')
  }else if(k==='Canceled'){
- title='Sign-in paused';back='Connect';body='Nothing was connected. Try again later from Settings.'+actions('Home','Sign in')
- }else if(k==='Start'||k==='Simulate success'){
+ title='Sign-in paused';body='Nothing was connected. Try again later from Settings.'+actions('Home','Sign in')
+ }else if(k==='Start'){
  if(p.id==='sample')connected=agent
  title='What will you make?'
  body='<small class="demo">'+agent+' · Simulated connection</small>'+item('Build an app','Build an app','Start with an idea, like a tea timer.')+item('Customize BearyOS','Customize BearyOS','Change how your phone looks or works.')+button('Home','Maybe later','later')
 
  }else if(k==='Build an app'||k==='Customize BearyOS'){
- title=k;back='Start'
+ title=k
  const app=k==='Build an app'
  body='<label>'+(app?'What should your app do?':'What would you change?')+'<input aria-label="Idea" placeholder="'+(app?'Time each steep of my tea':'Show the weather by the clock')+'"></label>'+button('Plan','Preview my idea','primary')+'<p>Practice only. No agent is connected.</p>'
  }else if(k==='Plan'){
- title='One question';back=p.dataset.path
+ title='One question'
  body='<b class="idea"></b><label>How will you know it works?<textarea rows="3" placeholder="For example, it rings even with the screen off."></textarea></label><details class="extras"><summary>Add references <span>· optional</span></summary><label>Which details should we borrow or avoid?<textarea rows="2" placeholder="An app name, link or quick note"></textarea></label><label>Photo or sketch<input type="file" accept="image/*"></label><p>Local preview only. Nothing is uploaded.</p><img class="sample-photo" hidden alt="Sketch preview"></details>'+button('Brief','Review brief','primary')
  }else if(k==='Brief'){
- title='Review brief';back='Plan'
+ title='Review brief'
  body='<small class="demo">Draft only · No work started</small><b class="kind brief-label"></b><p class="idea"></p><b class="brief-label">Done when</b><p class="outcome"></p><div class="examples" hidden><b class="brief-label">References</b><p class="refs"></p><img class="sample-photo" hidden alt="Sketch preview"></div><p>Next, agree on a plan, build in steps and check the result.</p>'+button('Home','Done','primary')
  }else if(k==='BearyOS Settings'){
- title=k;back='Apps'
+ title=k
  body=item('Appearance','Appearance','Lettering and preview')+item('Connect','Agents','Manage agents · Demo')
  }else if(k==='Appearance'){
- title=k;back='BearyOS Settings'
+ title=k
  body=item('Lettering','Lettering',face==='hand'?'Gaegu':'Lora')
  }else if(k==='Ask'||k==='Transcript'){
  title='Ask Beary Gal';body='<input aria-label="Message" placeholder="What do you need?" value="'+(k==='Transcript'?'Set a tea timer':'')+'">'+actions('Voice','Preview')
@@ -274,23 +286,23 @@ function panel(p,k){
  }else if(k==='Attention'){
  title='Needs you · 3';body=requests.map(([a,b])=>item(a,a,b)).join('')
  }else if(requests.some(r=>r[0]===k)){
- const [,q,a,b]=requests.find(r=>r[0]===k);back='Attention';body=q+actions(a,b)
+ const [,q,a,b]=requests.find(r=>r[0]===k);body=q+actions(a,b)
  }else if(k==='Apps'||k==='Search'){
  title='Apps';body='<input type="search" placeholder="Search apps" aria-label="Search apps">'+catalog(p).map(([a,b])=>item(a,a,b)).join('')+'<div class="missing" hidden>No installed match. Research Play Store options before choosing.'+actions('Play Store','Create app')+'</div>'
  }else if(k==='Tutorial'){
- back='Apps'
  body='<p>Tap Beary Gal to type. Hold to try voice. Tap the numbered bubble when she needs you.</p><p>Find apps in Apps. Visit Workshop to set up an agent or start a project.</p>'+button('Finish tutorial','Got it','primary')+button('Home','Maybe later','later')
  }else if(k==='Workshop'&&p.id==='sample'&&!connected){
- body='<p>Tell Beary Gal what you’d like to build. Start with one agent, then add others when you need them.</p>'+button(fresh?'Install':'Connect',fresh?'Set up an agent':'Choose an installed agent','primary')+button('Tutorial','Tutorial','later')
+ body='<p>Tell Beary Gal what you want to build. Start with one agent, then add others when you need them.</p>'+button(fresh?'Install':'Connect',fresh?'Set up an agent':'Choose an installed agent','primary')+button('Tutorial','Tutorial','later')
  }else if(k==='Workshop'&&p.id==='sample'){
- body='<small class="demo">Demo · '+connected+'</small><p>Start with an idea and decide how you’ll know it works.</p>'+button('Start','Start a project','primary')+button('Connect','Change agent','later')
+ body='<small class="demo">Demo · '+connected+'</small><p>Start with an idea and decide how you will know it works.</p>'+button('Start','Start a project','primary')+button('Connect','Change agent','later')
  }else if(k==='Workshop'){
  body='<div class="tag">Building · 2 of 4 steps</div>'+item('Rain journal','Rain journal','Codex · Waiting for you')+'<div class="tag">Allowance left</div>Codex · 64%<progress value="64" max="100"></progress>Claude · 32%<progress value="32" max="100"></progress><div class="tag">Next up</div>'+item('Tea timer','Tea timer','Choose a sound')+item('Pocket radio','Pocket radio','Permission needed')
  }else{
  title='Preview';body='<b class="result"></b><p>Simulation only. No changes made.</p>'
  }
  const el=document.createElement('section');el.className='panel'
- el.innerHTML='<div class="row"><h3>'+title+'</h3>'+button(back,'← '+back)+'</div>'+body;p.append(el)
+ el.innerHTML='<div class="row"><h3>'+title+'</h3>'+button(back,'← '+label)+'</div>'+body;p.append(el)
+ el.querySelector('.row button').setAttribute('aria-label','Back to '+label)
  if(k==='Plan'||k==='Brief'){
  const thumb=el.querySelector('.sample-photo')
  const remove=el.querySelector('.extras')?.appendChild(document.createElement('button'))
@@ -313,7 +325,7 @@ function panel(p,k){
  el.querySelector('.refs').textContent=p.notes||''
  }
  }
- if(k==='Start'||k==='Simulate success')el.querySelector('.item').classList.add('primary')
+ if(k==='Start')el.querySelector('.item').classList.add('primary')
  if(k==='Build an app'||k==='Customize BearyOS'){p.dataset.path=k;el.querySelector('input').value=p.dataset[k==='Build an app'?'app':'custom']||''}
  if(k==='Brief'){el.querySelector('.kind').textContent=p.dataset.path;el.querySelector('.outcome').textContent=p.dataset.outcome}
  if(k==='Plan')el.querySelector('textarea').value=p.dataset.outcome||''
@@ -354,7 +366,7 @@ function wire(p,i){
  if(k==='Finish tutorial'){
  tutorialDone=true
  try{localStorage.setItem('beary-tutorial','done')}catch{}
- panel(p,'Apps');return
+ panel(p,p.route.at(-2)==='Workshop'?'Workshop':'Apps');return
  }
  if(k==='Lettering'){openPicker(false);return}
  if(k==='Brief'){
@@ -373,7 +385,7 @@ function wire(p,i){
  }
  p.dataset[slot]=input.value.trim()
  }
- if(k==='Preview'){const msg=p.querySelector('input').value.trim();panel(p,'Preview');p.querySelector('.result').textContent=msg||'Type a request first';return}
+ if(k==='Preview'&&target.closest('.action')){const msg=p.querySelector('input').value.trim();panel(p,'Preview');p.querySelector('.result').textContent=msg||'Type a request first';return}
  if(k)panel(p,k==='Cancel'?'Ask':k)
  }
 }
@@ -394,7 +406,7 @@ function setup(){
  const finish=()=>{
  picking=false;setup()
  if(onboarding)panel(p,'Connect')
- else panel(p,'Appearance')
+ else {p.route=['Apps','BearyOS Settings'];panel(p,'Appearance')}
  }
  if(!onboarding)p.querySelector('.later').textContent='Cancel'
  p.querySelector('.primary').onclick=e=>{e.stopPropagation();savedFace=face;try{localStorage.setItem('beary-study-face',face)}catch{}finish()}

@@ -28,7 +28,7 @@ setInterval(updateClock, 15000)
 window.previewBack = () => {
   const phone = document.querySelector('#sample')
   if (picking && !onboarding) phone.querySelector('.later').click()
-  else if (phone.querySelector('.panel')) panel(phone, 'Home')
+  else if (phone.querySelector('.panel')) phone.querySelector('.panel .row button').click()
   else return false
   return true
 }
