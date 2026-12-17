@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BearyOS · A second life for your old Android phone</title>
+<meta name="description" content="Meet Beary Gal and try the BearyOS offline preview on a spare Android phone.">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="beary.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#43291f;background:#fff8ed;font:1.1rem/1.55 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:clamp(24px,5vw,72px);min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+header{display:flex;align-items:center;gap:14px;font:bold 1.6rem Georgia,serif}
+header img{border-radius:24%}
+h1{font:normal clamp(2.6rem,4.6vw,4.3rem)/1.03 Georgia,serif;letter-spacing:-.04em;margin:.55em 0 .35em}
+p{margin:.9em 0}
+aside{display:flex;align-items:flex-start;gap:4%;padding-bottom:14%}
+aside img{width:48%;height:auto;border-radius:10% / 4.5%;box-shadow:0 12px 36px #7c321c22,0 0 0 1px #52261133}
+aside img+img{transform:translateY(12%)}
+summary{cursor:pointer}code{overflow-wrap:anywhere}a{color:#823723;text-underline-offset:4px}
+.cta{display:inline-block;padding:13px 21px;background:#823723;color:#fff8ed;text-decoration:none;font-weight:650;border-radius:16px}
+.cta:hover{background:#5f2215}
+small{display:block;margin-top:16px;font-size:.9rem}
+@media(max-width:850px){main{display:block;max-width:620px}aside{margin-top:2rem}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<header><img src="beary.png" width="68" height="68" alt="">BearyOS</header>
+<h1>A pocket companion for your old Android phone.</h1>
+<p>Why spend $300 on another gadget? Give the phone in your drawer a second life. Keep your everyday phone as it is.</p>
+<p>Beary Gal keeps you company from her watercolor window seat. Switch from Lora on the left to handwritten Gaegu on the right and watch the whole screen follow along.</p>
+<p>We want you to be able to change anything, from the clock on your home screen to the way your tea timer works, using the AI you already subscribe to.</p>
+<details><summary class="cta">How to try the preview</summary>
+<p>From a BearyOS checkout with Android SDK 34, build tools 35.0.1 and a compatible JDK, run <code>hosts/beary-preview/build.sh</code>. For a fresh install on a USB-connected spare phone, run <code>adb -d install build/BearyOS.apk</code> and open BearyOS.</p>
+</details>
+<small>Tested on Pixel 8. Agent setup and app building are simulated. The preview leaves your launcher in place.</small>
+<small><a href="https://github.com/starpause/beary-os">BearyOS on GitHub</a> · An independent fork of Berrry OS</small>
+</section>
+<aside aria-label="Offline preview">
+<img src="home.png" width="824" height="1830" alt="Beary Gal at home with Lora lettering">
+<img src="gaegu.png" width="824" height="1830" alt="The lettering picker with Gaegu selected">
+</aside>
+</main>
+</body>
+</html>

@@ -1,10 +1,23 @@
-# BearyOS
+<p align="center"><img src="pages/beary.png" width="112" alt="Beary Gal pressing her paws against the glass"></p>
+<h1 align="center">BearyOS</h1>
+<p align="center"><strong>Turn an old Android phone into a pocket companion.</strong></p>
 
-**A pocket muse charm for a phone you already own.**
+Why spend $300 on another gadget when your next little computer might already be in a drawer?
 
-BearyOS is an independent fork of [Berrry OS](https://github.com/Berrry-Computer/berrry-os). We're designing an Android replacement launcher that feels like a dedicated companion. At rest, Beary Gal hangs out in a hand-drawn watercolor scene designed to hold up on grayscale e-ink. Pick up the phone to check the weather, start a timer or answer an agent's question.
+Our idea of a **Muse Charm killer** starts with a phone you already own. Keep your everyday phone for calls and messages. Give a spare Android a second life as a calm, comforting computer that sits on your desk or comes along in your pocket.
 
-**Phase 1 · Offline Pixel 8 preview.** [Build the standalone preview](hosts/beary-preview/README.md) to try the companion, Tutorial and simulated Workshop alongside Berrry. The inherited engine still runs its original interface. Longer term, we want to give retired phones a second life.
+<p align="center">
+  <img src="pages/home.png" width="39%" alt="Beary Gal at home with the clock and shortcuts in Lora">
+  &nbsp;
+  <img src="pages/gaegu.png" width="39%" alt="Pick your lettering with Gaegu selected and applied to the clock, date and picker">
+  <br><em>Home in Lora (left) · Live preview in Gaegu (right)</em>
+</p>
+
+**Start with the lettering.** Tap Gaegu and the clock, menus and even the picker itself change with it. We want building a new app to feel just as personal. Imagine telling Beary Gal, “Make me a tea timer that remembers how I brew each tea.” She asks a question, shows you the plan and works with the AI subscriptions you already pay for to build it on your phone.
+
+**Try the offline preview.** [Build and install it on a spare Android phone](hosts/beary-preview/README.md). We tested it on a Pixel 8. The preview opens as a separate app and leaves your default launcher alone. Lettering changes are real. Workshop, agent sign-in, voice and app builds are simulated.
+
+BearyOS is an independent fork of [Berrry OS](https://github.com/Berrry-Computer/berrry-os). Our goal is a customizable Android launcher with a hand-drawn interface that also works on grayscale e-ink.
 
 ## What we're building toward
 
