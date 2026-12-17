@@ -102,7 +102,7 @@ header a{font-size:14px;color:#73382c;margin:0 10px}
 .night .picking{background-size:100% 100%}
 .night .picker{background:#2a1d28;color:#ffdfbe}
 .night .picker p{color:#ead1bf}
-.reopen{color:#813b29;text-decoration:underline;font-size:14px}
+.panel .primary.item{background:#793c32}.panel label input{margin-top:3cqw}.panel .primary+p{margin-top:3cqw;font-size:4.3cqw}.panel .idea{overflow-wrap:anywhere}.panel .row h3{font-size:7cqw!important}.type #fontSwitch{background:#73382c;color:white}.restart,.reopen{color:#813b29;text-decoration:underline;font-size:14px}
 @media(max-width:800px){.type .grid{grid-template-columns:repeat(2,minmax(0,320px));gap:28px 16px}.type article:first-child{grid-column:1/-1;width:min(320px,100%);justify-self:center}}
 @media(max-width:520px){.type .grid{grid-template-columns:minmax(0,340px)}}
 </style>
@@ -117,6 +117,7 @@ header a{font-size:14px;color:#73382c;margin:0 10px}
 const $=s=>document.querySelector(s)
 const typeMode=location.hash!=='#navigation'
 window.addEventListener('hashchange',()=>location.reload())
+let onboarding=true
 let face='hand',picking=true
 try{face=localStorage.getItem('beary-study-face')==='classic'?'classic':'hand'}catch{}
 let savedFace=face
@@ -125,8 +126,10 @@ if(typeMode){
  document.body.classList.add('type')
  $('small').textContent='BearyOS   /   Interaction study 02'
  $('h1').textContent='Make it yours'
- $('nav p').textContent='Compare the same screen in two styles.'
- $('.note').textContent='The first phone previews setup. Compare Classic and Gaegu on the other two. Tap the bubble to review a sample permission request. All data is fictional. Voice is simulated.'
+ $('nav p').textContent='Tap Classic or Gaegu on the first phone. The others stay fixed.'
+ $('header .tools').insertAdjacentHTML('afterbegin','<button id="fontSwitch">Change font</button>')
+ $('#fontSwitch').onclick=()=>openPicker(false)
+ $('.note').textContent='Select Use this style to try the build choices. Replay setup any time. Compare Classic and Gaegu on the other two. Tap the bubble to review a sample permission request. All data is fictional. Voice is simulated.'
 }
 const paths={Apps:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Workshop:'M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2 M2 8h20v13H2z M2 12q10 5 20 0 M12 12v5',Search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',Mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11a7 7 0 1 0 14 0 M12 18v4',Timer:'M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M12 6V2 M9 2h6 M12 14l3-4',Weather:'M6 19a4 4 0 0 1-1-8 6 6 0 0 1 12-1 4.5 4.5 0 1 1 1 9z',Notes:'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h4'}
 const icon=k=>'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
@@ -149,11 +152,32 @@ const item=(key,a,b)=>button(key,'<span><b>'+a+'</b><em>'+b+'</em></span>›','i
 const requests=[['Rain journal','Which view opens first?','Calendar','Timeline'],['Pocket radio','Allow access to this project folder?','Allow once','Deny'],['Tea timer','Choose the finish cue','Chime','Silent']]
 const apps=[['Timer','Berrry · Start a countdown'],['Weather','Berrry · Today and tomorrow'],['Notes','Berrry · Capture an idea'],['Maps','Android · Open installed app']]
 const actions=(a,b)=>'<div class="action">'+button(a,a)+button(b,b,'primary')+'</div>'
+function openPicker(first){
+ onboarding=first;screen='Home';face=savedFace;picking=true;render()
+ $('#sample').scrollIntoView({block:'nearest'})
+}
 function panel(p,k){
  p.querySelector('.panel')?.remove()
  if(k==='Home')return
  let title=k,body='',back='Home'
- if(k==='Ask'||k==='Transcript'){
+ if(k==='Start'){
+ title='What will you make?'
+ body=item('Build an app','Build an app','Start with an idea, like a tea timer.')+item('Customize BearyOS','Customize BearyOS','Change how your phone looks or works.')+button('Home','Maybe later','later')
+
+ }else if(k==='Build an app'||k==='Customize BearyOS'){
+ title=k;back='Start'
+ const app=k==='Build an app'
+ body='<label>'+(app?'What should your app do?':'What would you change?')+'<input aria-label="Idea" placeholder="'+(app?'Time each steep of my tea':'Show the weather by the clock')+'"></label>'+button('Plan','Preview my idea','primary')+'<p>Practice only. No agent is connected.</p>'
+ }else if(k==='Plan'){
+ title='Your idea';back=p.dataset.path
+ body='<b class="idea"></b><p>Next, Beary Gal would ask how you want it to work before making changes.</p>'
+ }else if(k==='BearyOS Settings'){
+ title=k;back='Apps'
+ body=item('Appearance','Appearance','Lettering and preview')
+ }else if(k==='Appearance'){
+ title=k;back='BearyOS Settings'
+ body=item('Lettering','Lettering',face==='hand'?'Gaegu':'Classic')
+ }else if(k==='Ask'||k==='Transcript'){
  title='Ask Beary Gal';body='<input aria-label="Message" placeholder="What do you need?" value="'+(k==='Transcript'?'Set a tea timer':'')+'">'+actions('Voice','Preview')
  }else if(k==='Voice'){
  title='Listening…';body='Voice preview · Microphone off'+actions('Cancel','Transcript')
@@ -162,7 +186,7 @@ function panel(p,k){
  }else if(requests.some(r=>r[0]===k)){
  const [,q,a,b]=requests.find(r=>r[0]===k);back='Attention';body=q+actions(a,b)
  }else if(k==='Apps'||k==='Search'){
- title='Apps';body='<input type="search" placeholder="Search apps" aria-label="Search apps">'+apps.map(([a,b])=>item(a,a,b)).join('')+'<div class="missing" hidden>No installed match. Research Play Store options before choosing.'+actions('Play Store','Create app')+'</div>'
+ title='Apps';body='<input type="search" placeholder="Search apps" aria-label="Search apps">'+(p.id==='sample'?[...apps,['BearyOS Settings','Appearance · Lettering']]:apps).map(([a,b])=>item(a,a,b)).join('')+'<div class="missing" hidden>No installed match. Research Play Store options before choosing.'+actions('Play Store','Create app')+'</div>'
  }else if(k==='Workshop'){
  body='<div class="tag">Building · 2 of 4 steps</div>'+item('Rain journal','Rain journal','Codex · Waiting for you')+'<div class="tag">Allowance left</div>Codex · 64%<progress value="64" max="100"></progress>Claude · 32%<progress value="32" max="100"></progress><div class="tag">Next up</div>'+item('Tea timer','Tea timer','Choose a sound')+item('Pocket radio','Pocket radio','Permission needed')
  }else{
@@ -170,6 +194,9 @@ function panel(p,k){
  }
  const el=document.createElement('section');el.className='panel'
  el.innerHTML='<div class="row"><h3>'+title+'</h3>'+button(back,'← '+back)+'</div>'+body;p.append(el)
+ if(k==='Start')el.querySelector('.item').classList.add('primary')
+ if(k==='Build an app'||k==='Customize BearyOS'){p.dataset.path=k;el.querySelector('input').value=p.dataset[k==='Build an app'?'app':'custom']||''}
+ if(k==='Plan')el.querySelector('.idea').textContent=p.dataset[p.dataset.path==='Build an app'?'app':'custom']
  if(el.querySelector('.result'))el.querySelector('.result').textContent=k
  const field=el.querySelector('input')
  if(field?.type==='search')field.oninput=()=>{for(const b of el.querySelectorAll('.item'))b.hidden=!b.dataset.go.toLowerCase().includes(field.value.trim().toLowerCase());el.querySelector('.missing').hidden=!!el.querySelector('.item:not([hidden])')}
@@ -197,6 +224,12 @@ function wire(p,i){
  if(p.querySelector(".panel") && !e.target.closest(".panel")){panel(p,"Home");return}
  const k=e.target.closest('button')?.dataset.go
  if(!k && e.target===p){panel(p,'Home');return}
+ if(k==='Lettering'){openPicker(false);return}
+ if(k==='Plan'){
+ const input=p.querySelector('input')
+ if(!input.value.trim()){input.focus();return}
+ p.dataset[p.dataset.path==='Build an app'?'app':'custom']=input.value.trim()
+ }
  if(k)panel(p,k==='Cancel'?'Ask':k==='Preview'?(p.querySelector('input').value.trim()||'Type a request first'):k)
  }
 }
@@ -205,7 +238,7 @@ function setup(){
  p.className='phone '+face+(picking?' picking':'')
  p.innerHTML=home(3)
  if(!picking){wire(p,3);panel(p,screen);return}
- p.innerHTML+='<section class="picker"><h3>Pick your lettering</h3><p>Change it anytime in Appearance.</p><div><button data-face="classic">Classic</button><button data-face="hand">Gaegu</button></div><button class="primary">Use this style</button><button class="later">Maybe later</button></section>'
+ p.innerHTML+='<section class="picker"><h3>Pick your lettering</h3><p>Try a font to change the clock.</p><p>BearyOS Settings → Appearance</p><div><button data-face="classic">Classic</button><button data-face="hand">Gaegu</button></div><button class="primary">Use this style</button><button class="later">Maybe later</button></section>'
  p.onpointerdown=p.onpointerup=p.onpointermove=p.onpointercancel=p.onclick=null
  const choose=v=>{
  face=v;p.classList.toggle('hand',v==='hand')
@@ -213,16 +246,23 @@ function setup(){
  }
  choose(face)
  p.querySelectorAll('[data-face]').forEach(b=>b.onclick=()=>choose(b.dataset.face))
- p.querySelector('.primary').onclick=()=>{savedFace=face;try{localStorage.setItem('beary-study-face',face)}catch{}picking=false;setup()}
- p.querySelector('.later').onclick=()=>{face=savedFace;picking=false;setup()}
+ const finish=()=>{
+ picking=false;setup()
+ if(onboarding)panel(p,'Start')
+ else panel(p,'Appearance')
+ }
+ if(!onboarding)p.querySelector('.later').textContent='Cancel'
+ p.querySelector('.primary').onclick=e=>{e.stopPropagation();savedFace=face;try{localStorage.setItem('beary-study-face',face)}catch{}finish()}
+ p.querySelector('.later').onclick=e=>{e.stopPropagation();face=savedFace;finish()}
 }
 function render(){
  document.body.classList.toggle('night',dark)
  $('#night').setAttribute('aria-pressed',dark);$('#quota').setAttribute('aria-pressed',hud)
  $('#tabs').innerHTML=(typeMode?screens.slice(0,5):screens).map(s=>'<button aria-pressed="'+(screen===s)+'">'+s+'</button>').join('')
  if(typeMode){
- $('#board').innerHTML='<article><div id="sample"></div><h2>First run</h2><button class="reopen">Appearance · Change lettering</button></article>'+['Classic','Gaegu'].map((label,i)=>'<article><div class="phone '+(i?'hand':'')+'">'+home(3)+'</div><h2>'+label+'</h2><p>'+(i?'Handwritten · Gaegu':'Serif · Georgia or device fallback')+'</p></article>').join('')
- $('.reopen').onclick=()=>{picking=true;screen='Home';render()}
+ $('#board').innerHTML='<article><div id="sample"></div><h2>Your preview</h2><button class="reopen">Change font</button> · <button class="restart">Replay setup</button></article>'+['Classic','Gaegu'].map((label,i)=>'<article><div class="phone '+(i?'hand':'')+'">'+home(3)+'</div><h2>'+label+'</h2><p>'+(i?'Handwritten · Gaegu':'Serif · Georgia or device fallback')+'</p></article>').join('')
+ $('.reopen').onclick=()=>openPicker(false)
+ $('.restart').onclick=()=>openPicker(true)
  setup()
  document.querySelectorAll('.phone:not(#sample)').forEach(p=>{wire(p,3);panel(p,screen)})
  return
@@ -233,7 +273,7 @@ function render(){
 $('#tabs').onclick=e=>{if(e.target.tagName==='BUTTON'){screen=e.target.textContent;render()}}
 $('#night').onclick=()=>{dark=!dark;render()}
 $('#quota').onclick=()=>{hud=!hud;render()}
-$('#reset').onclick=()=>{hud=dark=false;face=savedFace;picking=true;screen='Home';render()}
+$('#reset').onclick=()=>{onboarding=true;hud=dark=false;face=savedFace;picking=true;screen='Home';render()}
 render()
 </script>
 </html>
