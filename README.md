@@ -4,7 +4,7 @@
 
 BearyOS is an independent fork of [Berrry OS](https://github.com/Berrry-Computer/berrry-os). We're designing an Android replacement launcher that feels like a dedicated companion. At rest, Beary Gal hangs out in a hand-drawn watercolor scene designed to hold up on grayscale e-ink. Pick up the phone to check the weather, start a timer or answer an agent's question.
 
-**Phase 0 · Product discovery.** The experience described here is our direction. The code still runs the inherited Berrry interface. Our first test phone is a Pixel 8. Longer term, we want to give retired phones a second life.
+**Phase 1 · Offline Pixel 8 preview.** [Build the standalone preview](hosts/beary-preview/README.md) to try the companion, Tutorial and simulated Workshop alongside Berrry. The inherited engine still runs its original interface. Longer term, we want to give retired phones a second life.
 
 ## What we're building toward
 
