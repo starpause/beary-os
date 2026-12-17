@@ -13,7 +13,7 @@ Maintain visible keyboard focus. Keep a generous touch area even for short label
 
 ## Typography
 
-Use the selected family throughout BearyOS, including the picker itself, settings paths, buttons, prompts and status labels. Choose regular for reading and bold for emphasis. Size for comparable apparent height and measure wrapping with the actual face. Use monospace for terminal output, commands, code, literal paths and identifiers someone needs to copy. Keep ordinary navigation such as BearyOS Settings → Appearance in the chosen face. Use a fallback for missing glyphs. Reserve a separate sans-serif style for specific legibility problems demonstrated by testing.
+Use the selected family throughout BearyOS, including the picker dialog, settings paths, buttons, prompts and status labels. The two type specimens are the exception. Each font name always demonstrates its own family. Choose regular for reading and bold for emphasis. Size for comparable apparent height and measure wrapping with the actual face. Use monospace for terminal output, commands, code, literal paths and identifiers someone needs to copy. Keep ordinary navigation such as BearyOS Settings → Appearance in the chosen face. Use a fallback for missing glyphs. Reserve a separate sans-serif style for specific legibility problems demonstrated by testing.
 
 The study includes unmodified Lora and Gaegu regular and bold TTF pairs with their [Lora](Lora-OFL.txt) and [Gaegu](Gaegu-OFL.txt) licenses. For native work package these same pairs and license notices in the app asset pipeline. Check [the raster loader](../../../engine/raster.c), text measurement, reload, fallback and the separate mono face. The current Android build has no BearyOS font integration.
 
@@ -27,3 +27,15 @@ The study includes unmodified Lora and Gaegu regular and bold TTF pairs with the
 ## From brief to build
 
 Proposed on-phone ICM sequence under [D2](../../records/D2.md). Save the approved goal, optional references and observable outcome in an app-specific workspace. Plan a small change, check each step, keep revision and test evidence, then show the result for acceptance. Use deterministic commands when possible. A provider may still process requests remotely. The [walkthrough](index.html#pixel) stops at the brief.
+
+## Reading a brief
+
+Use bold labels, regular answers and vertical space. Keep outcomes, permissions and pending questions full contrast. On LCD a slightly muted color can distinguish optional hints, provided they remain readable. Use black on white for meaningful ink text. No additional italic or light faces are needed for this pass.
+
+Give the optional references row a disclosure triangle, a bold action and a quieter optional label. Reveal removal only when a photo is present. The browser uses a temporary object URL. Selecting a file does not send it to a model or save it in the brief on disk. For native work keep media app-private and separate from Git. Show the destination provider and attachment before sending, and allow a text-only path.
+
+[Codex CLI](https://learn.chatgpt.com/docs/codex/cli) documents --image for files. [Antigravity CLI](https://antigravity.google/docs/cheatsheet/) documents clipboard image paste. Verify each Android build and terminal separately with a nonsensitive fixture. Avoid assuming a file path in ordinary text transmits an image.
+
+## Finding help
+
+Keep Tutorial in Apps, pinned until explicit completion. Skipping agent setup is independent of tutorial completion. When Workshop has no connection, make agent setup the direct primary action. Never require the tutorial first. Show an existing installation when available. Keep Tutorial available for later review.

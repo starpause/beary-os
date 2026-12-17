@@ -16,7 +16,7 @@ h2{font-size:24px;margin:12px 0 3px}
 small,.tag{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#99472f;text-transform:uppercase}
 p{color:#71574c}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;background:transparent;border:none;padding:0;touch-action:manipulation}
+button,summary{-webkit-tap-highlight-color:#ac724222}button{cursor:pointer;background:transparent;border:none;padding:0;touch-action:manipulation}
 button:hover,button:active{box-shadow:inset 0 0 0 100px #ad75451c}
 button:focus-visible{outline:3px solid #20808b}
 nav{border-block:1px solid #d7ccbe;padding:12px 0;margin:18px 0 24px}
@@ -139,6 +139,16 @@ body.pixel{margin:0;background:#211b20}
 .panel .row h3{flex:1}
 .panel .outcome,.panel .refs{overflow-wrap:anywhere;white-space:pre-wrap}
 .phone .panel .item.primary,.phone .panel .primary{font-weight:700}
+/* The two names are specimens. All other text previews the selection. */
+.picker button[data-face="classic"],.hand .picker button[data-face="classic"]{font:700 5.4cqw Lora,serif}
+.picker button[data-face="hand"]{font:700 6.6cqw Gaegu,sans-serif}
+.panel .extras{margin:3cqw 0;border-block:1px solid #b8997e88}
+.panel .extras summary{font-weight:bold;padding:3cqw 1cqw}
+.panel .extras summary span{font-weight:400}
+.panel .extras label{display:block;margin-bottom:3cqw}
+.panel .extras .later{margin:0}
+.panel .brief-label{font-weight:bold;margin-top:4cqw;display:block}
+.panel .idea,.panel .refs,.panel .outcome{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 <main>
 <header><div><small>BearyOS &nbsp; / &nbsp; Interaction study 01</small><h1>Finding your way home</h1></div>
@@ -192,16 +202,27 @@ function openPicker(first){
  $('#sample').scrollIntoView({block:'nearest'})
 }
 const agents=['Claude','Codex','AGY']
+let tutorialDone=false, connected=''
+try{tutorialDone=localStorage.getItem('beary-tutorial')==='done'}catch{}
+function catalog(p){
+ if(p.id!=='sample')return apps
+ const list=[...apps,['BearyOS Settings','Appearance and agents']]
+ const tutorial=['Tutorial',tutorialDone?'Revisit the basics':'Start here · Meet Beary Gal']
+ if(tutorialDone)list.push(tutorial)
+ else list.unshift(tutorial)
+ return list
+}
 const fresh=location.hash==='#empty'
 const minor=(k,label)=>'<div class="minor">'+button(k,label)+'<i aria-hidden="true"></i>'+button('Home','Skip for now')+'</div>'
 function agentPanel(p,k){
- const selected=p.dataset.agent||(!fresh?'AGY':'')
+ const selected=p.dataset.agent||connected||(!fresh?'AGY':'')
  const options=agents.map(a=>'<button data-agent="'+a+'" aria-pressed="'+(a===selected)+'">'+a+'</button>').join('')
  const note='<small class="demo">Simulation · No account access</small>'
  const rows='<div class="agents">'+options+'</div>'
+ if(k==='Connect'&&fresh&&connected)return note+'<p>'+connected+' is connected in this preview.</p>'+button('Start','Use '+connected,'primary')+button('Install','Set up another agent','later')+minor('Missing','Setup help')
  if(k==='Connect')return note+'<p>Start with one agent to build apps. Connect more later to share work across your plans.</p>'+
- (fresh?'<p>No agents installed yet.</p>'+button('Install','Set up an agent','primary'):
- '<div class="tag">Installed · Last used AGY</div>'+rows+button('Use','Use '+selected,'primary'))+
+ (fresh&&!connected?'<p>No agents installed yet.</p>'+button('Install','Set up an agent','primary'):
+ '<div class="tag">Installed · Last used '+(connected||'AGY')+'</div>'+rows+button('Use','Use '+selected,'primary'))+
  button('Custom','Add another agent','later')+minor('Missing','Setup help')
  if(k==='Install')return note+'<p>Choose an agent to install. You’ll sign in with its provider.</p>'+rows+(selected?button('Sign in','Set up '+selected,'primary'):'')+minor('Missing','Setup help')
 }
@@ -209,7 +230,7 @@ function panel(p,k){
  p.querySelector('.panel')?.remove()
  if(k==='Home')return
  let title=k,body='',back='Home'
- const agent=p.dataset.agent||'AGY'
+ const agent=p.dataset.agent||connected||'AGY'
  if(k==='Connect'||k==='Install'){
  title=k==='Connect'?'Connect an agent':'Choose an agent'
  if(k==='Install')back='Connect'
@@ -226,6 +247,7 @@ function panel(p,k){
  }else if(k==='Canceled'){
  title='Sign-in paused';back='Connect';body='Nothing was connected. Try again later from Settings.'+actions('Home','Sign in')
  }else if(k==='Start'||k==='Simulate success'){
+ if(p.id==='sample')connected=agent
  title='What will you make?'
  body='<small class="demo">'+agent+' · Simulated connection</small>'+item('Build an app','Build an app','Start with an idea, like a tea timer.')+item('Customize BearyOS','Customize BearyOS','Change how your phone looks or works.')+button('Home','Maybe later','later')
 
@@ -235,10 +257,10 @@ function panel(p,k){
  body='<label>'+(app?'What should your app do?':'What would you change?')+'<input aria-label="Idea" placeholder="'+(app?'Time each steep of my tea':'Show the weather by the clock')+'"></label>'+button('Plan','Preview my idea','primary')+'<p>Practice only. No agent is connected.</p>'
  }else if(k==='Plan'){
  title='One question';back=p.dataset.path
- body='<b class="idea"></b><label>How will you know it works?<textarea rows="3" placeholder="For example, it rings even with the screen off."></textarea></label><details class="extras"><summary>Add references (optional)</summary><label>Any examples? What should we borrow or avoid?<textarea rows="2" placeholder="An app name, link or quick note"></textarea></label><label>Photo or sketch<input type="file" accept="image/*"></label><p>Local preview only. Nothing is uploaded.</p><img class="sample-photo" hidden alt="Sketch preview"></details>'+button('Brief','Review brief','primary')
+ body='<b class="idea"></b><label>How will you know it works?<textarea rows="3" placeholder="For example, it rings even with the screen off."></textarea></label><details class="extras"><summary>Add references <span>· optional</span></summary><label>Which details should we borrow or avoid?<textarea rows="2" placeholder="An app name, link or quick note"></textarea></label><label>Photo or sketch<input type="file" accept="image/*"></label><p>Local preview only. Nothing is uploaded.</p><img class="sample-photo" hidden alt="Sketch preview"></details>'+button('Brief','Review brief','primary')
  }else if(k==='Brief'){
  title='Review brief';back='Plan'
- body='<small class="demo">Draft only · No work started</small><b class="kind"></b><p class="idea"></p><b>Done when</b><p class="outcome"></p><div class="examples" hidden><b>References</b><p class="refs"></p><img class="sample-photo" hidden alt="Sketch preview"></div><p>Next, agree on a plan, build in steps and check the result.</p>'+button('Home','Done','primary')
+ body='<small class="demo">Draft only · No work started</small><b class="kind brief-label"></b><p class="idea"></p><b class="brief-label">Done when</b><p class="outcome"></p><div class="examples" hidden><b class="brief-label">References</b><p class="refs"></p><img class="sample-photo" hidden alt="Sketch preview"></div><p>Next, agree on a plan, build in steps and check the result.</p>'+button('Home','Done','primary')
  }else if(k==='BearyOS Settings'){
  title=k;back='Apps'
  body=item('Appearance','Appearance','Lettering and preview')+item('Connect','Agents','Manage agents · Demo')
@@ -254,7 +276,14 @@ function panel(p,k){
  }else if(requests.some(r=>r[0]===k)){
  const [,q,a,b]=requests.find(r=>r[0]===k);back='Attention';body=q+actions(a,b)
  }else if(k==='Apps'||k==='Search'){
- title='Apps';body='<input type="search" placeholder="Search apps" aria-label="Search apps">'+(p.id==='sample'?[...apps,['BearyOS Settings','Appearance · Lettering']]:apps).map(([a,b])=>item(a,a,b)).join('')+'<div class="missing" hidden>No installed match. Research Play Store options before choosing.'+actions('Play Store','Create app')+'</div>'
+ title='Apps';body='<input type="search" placeholder="Search apps" aria-label="Search apps">'+catalog(p).map(([a,b])=>item(a,a,b)).join('')+'<div class="missing" hidden>No installed match. Research Play Store options before choosing.'+actions('Play Store','Create app')+'</div>'
+ }else if(k==='Tutorial'){
+ back='Apps'
+ body='<p>Tap Beary Gal to type. Hold to try voice. Tap the numbered bubble when she needs you.</p><p>Find apps in Apps. Visit Workshop to set up an agent or start a project.</p>'+button('Finish tutorial','Got it','primary')+button('Home','Maybe later','later')
+ }else if(k==='Workshop'&&p.id==='sample'&&!connected){
+ body='<p>Tell Beary Gal what you’d like to build. Start with one agent, then add others when you need them.</p>'+button(fresh?'Install':'Connect',fresh?'Set up an agent':'Choose an installed agent','primary')+button('Tutorial','Tutorial','later')
+ }else if(k==='Workshop'&&p.id==='sample'){
+ body='<small class="demo">Demo · '+connected+'</small><p>Start with an idea and decide how you’ll know it works.</p>'+button('Start','Start a project','primary')+button('Connect','Change agent','later')
  }else if(k==='Workshop'){
  body='<div class="tag">Building · 2 of 4 steps</div>'+item('Rain journal','Rain journal','Codex · Waiting for you')+'<div class="tag">Allowance left</div>Codex · 64%<progress value="64" max="100"></progress>Claude · 32%<progress value="32" max="100"></progress><div class="tag">Next up</div>'+item('Tea timer','Tea timer','Choose a sound')+item('Pocket radio','Pocket radio','Permission needed')
  }else{
@@ -264,7 +293,8 @@ function panel(p,k){
  el.innerHTML='<div class="row"><h3>'+title+'</h3>'+button(back,'← '+back)+'</div>'+body;p.append(el)
  if(k==='Plan'||k==='Brief'){
  const thumb=el.querySelector('.sample-photo')
- const show=()=>{thumb.hidden=!p.photo;if(p.photo)thumb.src=p.photo}
+ const remove=el.querySelector('.extras')?.appendChild(document.createElement('button'))
+ const show=()=>{if(remove)remove.hidden=!p.photo;thumb.hidden=!p.photo;if(p.photo)thumb.src=p.photo}
  show()
  if(k==='Plan'){
  const extra=el.querySelector('.extras')
@@ -276,8 +306,8 @@ function panel(p,k){
  if(p.photo)URL.revokeObjectURL(p.photo)
  p.photo=URL.createObjectURL(file);show()
  }
- extra.appendChild(document.createElement('button')).textContent='Remove photo'
- extra.lastChild.onclick=()=>{if(p.photo)URL.revokeObjectURL(p.photo);p.photo=null;extra.querySelector('input').value='';show()}
+ remove.textContent='Remove photo';remove.className='later'
+ remove.onclick=()=>{if(p.photo)URL.revokeObjectURL(p.photo);p.photo=null;extra.querySelector('input').value='';show()}
  }else{
  el.querySelector('.examples').hidden=!(p.notes||p.photo)
  el.querySelector('.refs').textContent=p.notes||''
@@ -321,6 +351,11 @@ function wire(p,i){
  }
  const k=target?.dataset.go
  if(!k && e.target===p){panel(p,'Home');return}
+ if(k==='Finish tutorial'){
+ tutorialDone=true
+ try{localStorage.setItem('beary-tutorial','done')}catch{}
+ panel(p,'Apps');return
+ }
  if(k==='Lettering'){openPicker(false);return}
  if(k==='Brief'){
  const input=p.querySelector('textarea')
@@ -383,7 +418,7 @@ function render(){
 $('#tabs').onclick=e=>{if(e.target.tagName==='BUTTON'){screen=e.target.textContent;render()}}
 $('#night').onclick=()=>{dark=!dark;render()}
 $('#quota').onclick=()=>{hud=!hud;render()}
-$('#reset').onclick=()=>{onboarding=true;hud=dark=false;face=savedFace;picking=true;screen='Home';render()}
+$('#reset').onclick=()=>{onboarding=true;connected='';hud=dark=false;face=savedFace;picking=true;screen='Home';render()}
 render()
 </script>
 </html>

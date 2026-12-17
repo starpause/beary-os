@@ -13,6 +13,7 @@ This is the fork's planning workspace. Read [upstream instructions](../CLAUDE.md
 | Review the first Beary Gal drawings | [Character and home screens](references/beary-gal/CONTEXT.md) |
 | Compare Muse references and proposed poses | [Study](records/A1.md) and [states](records/D5.md) |
 | Review character gestures | [D3](records/D3.md) |
+| Plan side-by-side Pixel testing | [D7](records/D7.md) |
 | Check the Pixel and AGY path | [Android audit](records/A2.md) and [phone demo](references/launcher/index.html#pixel) |
 | Review agent setup, quotas and permissions | [D4](records/D4.md) |
 | Locate UI boundaries | [Architecture audit](records/A0.md) |

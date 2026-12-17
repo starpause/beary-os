@@ -17,7 +17,7 @@ Show one variant at a time without instructions. Ask someone to start a timer, f
 
 ## Lettering study
 
-The [first-run preview](lettering.png) tries Gaegu first. Compare both faces throughout the five screens, including [nighttime lettering](lettering-night.png). Pick either face to change the clock and heading immediately. Use this style saves a browser-local preference where available. Maybe later leaves the previous choice intact. Reopen Appearance to change it. The night preview overlays a live numeral on the painted count. Both font options, instructions and actions inherit the selected face throughout the picker.
+The [first-run preview](lettering.png) tries Gaegu first. Compare both faces throughout the five screens, including [nighttime lettering](lettering-night.png). Pick either face to change the clock and heading immediately. Use this style saves a browser-local preference where available. Maybe later leaves the previous choice intact. Reopen Appearance to change it. The night preview overlays a live numeral on the painted count. Each font name models its own typeface. Instructions and actions immediately follow the selection.
 
 The mock uses bundled Lora and Gaegu Regular and Bold. See the [interface guide](STYLE.md) for roles and license files. The Web preview adjusts Gaegu sizes to compensate for its smaller letters. For a native trial, review [font loading and fallback](../../../engine/raster.c), test both weights, missing glyphs, mixed scripts and long strings on Pixel 8 and e-ink. Preserve monospace for code, commands and file paths. External Android apps control their own typography.
 
@@ -34,3 +34,8 @@ Keep two choices during setup. Compare these candidates later on devices with au
 - Samsung Galaxy Store lists [Cool Jazz](https://galaxystore.samsung.com/detail/com.monotype.android.font.cooljazz?cntyCd=USA), [Rosemary](https://galaxystore.samsung.com/detail/com.monotype.android.font.rosemary?langCd=en) and [Choco cooky](https://galaxystore.samsung.com/detail/com.monotype.android.font.chococooky?langCd=en). Start with Cool Jazz to test Samsung's legibility claim.
 - The [LG display guide](https://www.lg.com/us/mobile-phones/VK815/Userguide/235.html) and [LG G3 walkthrough](https://phoneradar.com/lg-g3-faq-tips-tricks/) list Coffee, Foxrain and Travel. Check samples before classifying them by style.
 - Match apparent letter height, then compare 8:16, 64%, 0/O, 1/l/I, long app names and Allow once versus Deny at a glance. Record misreads, wrapping and preference separately in daylight, night mode and grayscale. No readability winner established.
+
+
+## First visit without an agent
+
+In the [empty-phone demo](index.html#empty), skip setup. Open [Apps](tutorial.png), finish Tutorial, and verify it remains searchable after unpinning. Open [Workshop](workshop.png) to start setup directly. Tutorial completion is browser-local. Agent connections remain simulated for the session.
