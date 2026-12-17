@@ -17,6 +17,8 @@ Source is the founder's Phase 0 brief and [discovery answers](Q0.md), 2026-12-17
 - R8. Resolve a request in order. Try an existing Berrry app, then search installed Android apps, then research Play Store candidates. If research is needed, show the owner the options and ask. Make **Create app** (Berrry) primary and **Install Android app** secondary. Retain useful findings as design references for a later build.
 - R9. Make ongoing agent work a core feature. Maintain a backlog of apps and coordinate installed agents to use available hourly, weekly and monthly quotas for useful work before they reset. Let the owner inspect progress and respond to requests for input.
 - R10. Apply ICM to each requested app. Capture intent, clarify gaps, agree on acceptance criteria and keep decisions and validation with the build.
+- R11. Let [unattended app builds](D2.md) run tests, commit locally, switch providers when quota runs out and pick up the next ready item. Different agents can own successive ICM steps.
+- R12. Maintain a list of all available models and their strengths. Match each step to a suitable model or run a deterministic procedure without one. See [proposed quota selection](D2.md).
 
 ## Interface proposals
 
