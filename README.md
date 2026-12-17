@@ -15,7 +15,7 @@ Our idea of a **Muse Charm killer** starts with a phone you already own. Keep yo
 
 **Start with the lettering.** Tap Gaegu and the clock, menus and even the picker itself change with it. We want building a new app to feel just as personal. Imagine telling Beary Gal, “Make me a tea timer that remembers how I brew each tea.” She asks a question, shows you the plan and works with the AI subscriptions you already pay for to build it on your phone.
 
-**Try the offline preview.** [Build and install it on a spare Android phone](hosts/beary-preview/README.md). We tested it on a Pixel 8. The preview opens as a separate app and leaves your default launcher alone. Lettering changes are real. Workshop, agent sign-in, voice and app builds are simulated.
+**[Visit the BearyOS website](https://starpause.github.io/beary-os/) · Try the offline preview.** [Build and install it on a spare Android phone](hosts/beary-preview/README.md). We tested it on a Pixel 8. The preview opens as a separate app and leaves your default launcher alone. Lettering changes are real. Workshop, agent sign-in, voice and app builds are simulated.
 
 BearyOS is an independent fork of [Berrry OS](https://github.com/Berrry-Computer/berrry-os). Our goal is a customizable Android launcher with a hand-drawn interface that also works on grayscale e-ink.
 
