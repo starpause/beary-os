@@ -25,7 +25,7 @@ The mock uses Georgia or the browser serif fallback and bundled Gaegu Regular an
 
 Owner liked Gaegu on 2026-12-17. Proposed flow for [D6](../../records/D6.md) previews Gaegu first. Select Classic or Gaegu on the first phone, watch the clock and entire dialog change, then select Use this style. The other phones are fixed references. Change font opens the picker directly. Inside the first phone, follow Apps → BearyOS Settings → Appearance → Lettering. Cancel preserves the previous selection.
 
-[What will you make?](create.png) previews two paths. Build an app starts with a task, Customize BearyOS starts with a desired change. Maybe later goes home. Search stays in Apps. Replay setup returns to the beginning. This study skips agent connection and stops at a local idea preview. Real creation still needs onboarding, existing-app checks and an agreed brief.
+[What will you make?](create.png) previews two paths. Build an app starts with a task, Customize BearyOS starts with a desired change. Maybe later goes home. Search stays in Apps. Replay setup returns to the beginning. The [single-phone study](index.html#pixel) now previews [agent setup](connect.png) before creation. Choose AGY and a simulated outcome. Try cancel, skip, Settings → Agents and retry. The signed-in branch asks for an idea and one success criterion, then shows a draft. All sign-in and provider states are simulated. See the [Pixel audit](../../records/A2.md). Real creation still needs onboarding, existing-app checks and an agreed brief.
 
 ## Phone font references
 

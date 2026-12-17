@@ -109,6 +109,14 @@ header a{font-size:14px;color:#73382c;margin:0 10px}
 .panel .primary.item{background:#793c32}.panel label input{margin-top:3cqw}.panel .primary+p{margin-top:3cqw;font-size:4.3cqw}.panel .idea{overflow-wrap:anywhere}.panel .row h3{font-size:7cqw!important}.type #fontSwitch{background:#73382c;color:white}.restart,.reopen{color:#813b29;text-decoration:underline;font-size:14px}
 @media(max-width:800px){.type .grid{grid-template-columns:repeat(2,minmax(0,320px));gap:28px 16px}.type article:first-child{grid-column:1/-1;width:min(320px,100%);justify-self:center}}
 @media(max-width:520px){.type .grid{grid-template-columns:minmax(0,340px)}}
+body.pixel{margin:0;background:#211b20}
+.pixel main,.pixel .grid,.pixel article:first-child{display:block;width:100%;max-width:none;margin:0}
+.pixel header,.pixel nav,.pixel .note,.pixel article:not(:first-child),.pixel article>h2,.pixel article>button{display:none}
+.pixel article:first-child{font-size:0}
+.pixel #sample{width:100%;height:100dvh;aspect-ratio:auto;border-radius:0;background-size:200% 100%}
+.pixel.night #sample{background-size:100% 100%}
+.panel .demo{display:block;font:600 3.6cqw system-ui;color:inherit;opacity:.85;margin:0 0 3cqw}
+.pixel .panel p{font-size:4.9cqw;margin:2cqw 0;overflow-wrap:anywhere}.panel textarea{width:100%;border-radius:3cqw;padding:2cqw;font:inherit;background:transparent;color:inherit}
 </style>
 <main>
 <header><div><small>BearyOS &nbsp; / &nbsp; Interaction study 01</small><h1>Finding your way home</h1></div>
@@ -119,6 +127,7 @@ header a{font-size:14px;color:#73382c;margin:0 10px}
 </main>
 <script>
 const $=s=>document.querySelector(s)
+if(location.hash==='#pixel')document.body.classList.add('pixel')
 const typeMode=location.hash!=='#navigation'
 window.addEventListener('hashchange',()=>location.reload())
 let onboarding=true
@@ -133,7 +142,7 @@ if(typeMode){
  $('nav p').textContent='Tap Classic or Gaegu on the first phone. The others stay fixed.'
  $('header .tools').insertAdjacentHTML('afterbegin','<button id="fontSwitch">Change font</button>')
  $('#fontSwitch').onclick=()=>openPicker(false)
- $('.note').textContent='Select Use this style to try the build choices. Replay setup any time. Compare Classic and Gaegu on the other two. Tap the bubble to review a sample permission request. All data is fictional. Voice is simulated.'
+ $('.note').textContent='Select Use this style to try the AGY setup demo. Replay setup any time. Compare Classic and Gaegu on the other two. Tap the bubble to review a sample permission request. All data is fictional. Voice is simulated.'
 }
 const paths={Apps:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Workshop:'M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2 M2 8h20v13H2z M2 12q10 5 20 0 M12 12v5',Search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',Mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11a7 7 0 1 0 14 0 M12 18v4',Timer:'M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M12 6V2 M9 2h6 M12 14l3-4',Weather:'M6 19a4 4 0 0 1-1-8 6 6 0 0 1 12-1 4.5 4.5 0 1 1 1 9z',Notes:'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h4'}
 const icon=k=>'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
@@ -164,20 +173,43 @@ function panel(p,k){
  p.querySelector('.panel')?.remove()
  if(k==='Home')return
  let title=k,body='',back='Home'
- if(k==='Start'){
+ if(k==='Connect'){
+ title='Connect an agent'
+ body='<small class="demo">Demo · No account access</small>'+item('Check AGY','Antigravity · AGY','Already installed? Check it first.')+item('Other agents','Other agents','Codex and Claude')+button('Missing','Setup help')+' '+button('Home','Skip for now')
+ }else if(k==='Other agents'){
+ title=k;back='Connect'
+ body='Codex and Claude launchers were found on the test phone. Sign-in is unverified. This demo only walks through AGY.'
+ }else if(k==='Missing'){
+ title='Setup help';back='Connect'
+ body='Missing the terminal tools? Check the full Berrry environment first. If AGY is missing, install it separately. Return here to check again.'+item('Terminal help','Open Terminal guide','See the fallback steps')
+ }else if(k==='Terminal help'){
+ title='Terminal guide';back='Missing'
+ body='Install the full environment in Berrry Terminal if needed. Check the AGY installer is available. Once installed, launch agy and follow the provider’s prompts. No commands run in this demo.'
+ }else if(k==='Check AGY'){
+ title='Check AGY';back='Connect'
+ body='<small class="demo">Simulated outcomes</small>'+item('Start','Already signed in','Continue without reinstalling')+item('Sign in','Sign-in needed','Preview the provider step')+item('Missing','AGY missing','See setup help')
+ }else if(k==='Sign in'){
+ title='Sign in with Google';back='Connect'
+ body='Complete sign-in with the provider, then return to BearyOS. This preview never asks for a password or code.'+actions('Canceled','Simulate success')
+ }else if(k==='Canceled'){
+ title='Sign-in paused';back='Connect';body='Nothing was connected. You can try again later from Settings.'+actions('Home','Sign in')
+ }else if(k==='Start'||k==='Simulate success'){
  title='What will you make?'
- body=item('Build an app','Build an app','Start with an idea, like a tea timer.')+item('Customize BearyOS','Customize BearyOS','Change how your phone looks or works.')+button('Home','Maybe later','later')
+ body='<small class="demo">AGY · Simulated connection</small>'+item('Build an app','Build an app','Start with an idea, like a tea timer.')+item('Customize BearyOS','Customize BearyOS','Change how your phone looks or works.')+button('Home','Maybe later','later')
 
  }else if(k==='Build an app'||k==='Customize BearyOS'){
  title=k;back='Start'
  const app=k==='Build an app'
  body='<label>'+(app?'What should your app do?':'What would you change?')+'<input aria-label="Idea" placeholder="'+(app?'Time each steep of my tea':'Show the weather by the clock')+'"></label>'+button('Plan','Preview my idea','primary')+'<p>Practice only. No agent is connected.</p>'
  }else if(k==='Plan'){
- title='Your idea';back=p.dataset.path
- body='<b class="idea"></b><p>Next, Beary Gal would ask how you want it to work before making changes.</p>'
+ title='One question';back=p.dataset.path
+ body='<b class="idea"></b><label>How will you know it works?<textarea rows="3" placeholder="For example, it rings even with the screen off."></textarea></label>'+button('Brief','Review brief','primary')
+ }else if(k==='Brief'){
+ title='Review brief';back='Plan'
+ body='<small class="demo">Draft only · No work started</small><b class="kind"></b><p class="idea"></p><b>Done when</b><p class="outcome"></p>'+button('Home','Done')
  }else if(k==='BearyOS Settings'){
  title=k;back='Apps'
- body=item('Appearance','Appearance','Lettering and preview')
+ body=item('Appearance','Appearance','Lettering and preview')+item('Connect','Agents','Connect or check AGY · Demo')
  }else if(k==='Appearance'){
  title=k;back='BearyOS Settings'
  body=item('Lettering','Lettering',face==='hand'?'Gaegu':'Classic')
@@ -198,9 +230,11 @@ function panel(p,k){
  }
  const el=document.createElement('section');el.className='panel'
  el.innerHTML='<div class="row"><h3>'+title+'</h3>'+button(back,'← '+back)+'</div>'+body;p.append(el)
- if(k==='Start')el.querySelector('.item').classList.add('primary')
+ if(k==='Start'||k==='Simulate success')el.querySelector('.item').classList.add('primary')
  if(k==='Build an app'||k==='Customize BearyOS'){p.dataset.path=k;el.querySelector('input').value=p.dataset[k==='Build an app'?'app':'custom']||''}
- if(k==='Plan')el.querySelector('.idea').textContent=p.dataset[p.dataset.path==='Build an app'?'app':'custom']
+ if(k==='Brief'){el.querySelector('.kind').textContent=p.dataset.path;el.querySelector('.outcome').textContent=p.dataset.outcome}
+ if(k==='Plan')el.querySelector('textarea').value=p.dataset.outcome||''
+ if(k==='Brief'||k==='Plan')el.querySelector('.idea').textContent=p.dataset[p.dataset.path==='Build an app'?'app':'custom']
  if(el.querySelector('.result'))el.querySelector('.result').textContent=k
  const field=el.querySelector('input')
  if(field?.type==='search')field.oninput=()=>{for(const b of el.querySelectorAll('.item'))b.hidden=!b.dataset.go.toLowerCase().includes(field.value.trim().toLowerCase());el.querySelector('.missing').hidden=!!el.querySelector('.item:not([hidden])')}
@@ -229,12 +263,20 @@ function wire(p,i){
  const k=e.target.closest('button')?.dataset.go
  if(!k && e.target===p){panel(p,'Home');return}
  if(k==='Lettering'){openPicker(false);return}
- if(k==='Plan'){
+ if(k==='Brief'){
+ const input=p.querySelector('textarea')
+ if(!input.value.trim()){input.focus();return}
+ p.dataset.outcome=input.value.trim()
+ }
+ if(k==='Plan'&&p.querySelector('input')){
  const input=p.querySelector('input')
  if(!input.value.trim()){input.focus();return}
- p.dataset[p.dataset.path==='Build an app'?'app':'custom']=input.value.trim()
+ const slot=p.dataset.path==='Build an app'?'app':'custom'
+ if(p.dataset[slot]!==input.value.trim())delete p.dataset.outcome
+ p.dataset[slot]=input.value.trim()
  }
- if(k)panel(p,k==='Cancel'?'Ask':k==='Preview'?(p.querySelector('input').value.trim()||'Type a request first'):k)
+ if(k==='Preview'){const msg=p.querySelector('input').value.trim();panel(p,'Preview');p.querySelector('.result').textContent=msg||'Type a request first';return}
+ if(k)panel(p,k==='Cancel'?'Ask':k)
  }
 }
 function setup(){
@@ -253,7 +295,7 @@ function setup(){
  p.querySelectorAll('[data-face]').forEach(b=>b.onclick=()=>choose(b.dataset.face))
  const finish=()=>{
  picking=false;setup()
- if(onboarding)panel(p,'Start')
+ if(onboarding)panel(p,'Connect')
  else panel(p,'Appearance')
  }
  if(!onboarding)p.querySelector('.later').textContent='Cancel'
