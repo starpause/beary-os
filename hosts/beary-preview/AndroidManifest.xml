@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.beary.os" android:versionCode="11" android:versionName="0.2.9-preview">
+    package="com.beary.os" android:versionCode="12" android:versionName="0.2.10-preview">
     <uses-sdk android:minSdkVersion="27" android:targetSdkVersion="34"/>
     <application android:label="BearyOS" android:icon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
