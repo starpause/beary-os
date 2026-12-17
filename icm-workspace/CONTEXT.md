@@ -1,13 +1,13 @@
 # Proposed working agreement
 
-Use an ICM record library. The unit of work is a question or change that someone can review independently. The library sits under beary/ so the parent's instructions, docs and source layout stay intact. For this reason entry is explicit from the checkout. No migration or generated index is needed for this small shelf.
+Use an ICM record library. The unit of work is a question or change that someone can review independently. The library sits under icm-workspace/ so the parent's instructions, docs and source layout stay intact. For this reason entry is explicit from the checkout. No migration or generated index is needed for this small shelf.
 
 ## From intent to evidence
 
 1. Read [the current milestone](records/P0.md) and the relevant [intent](records/VISION.md). Record unknowns as questions. Preserve the original question when answered and link its disposition.
 2. Follow the [record contract](records/CONTEXT.md) for each decision. Only the product owner can accept a proposal or change a requirement. Record who agreed, when, why and the rejected alternative. For a reversal add a new record and cross-link the superseded one.
 3. Before implementation agree on observable outcomes and scope. Use a focused branch such as codex/D1-ambient. Include requirement and decision IDs in commits. Link code paths, revision and validation back into the record in a follow-up commit. Keep secrets, user data and raw sessions out of evidence.
-4. At handoff update the milestone with the next action and blockers. Find open work with `git grep -n '^status: ' -- beary/records`. Review history with `git log -p -- beary`. Human review checks meaning and links before closing.
+4. At handoff update the milestone with the next action and blockers. Find open work with `git grep -n '^status: ' -- icm-workspace/records`. Review history with `git log --follow -p -- icm-workspace/records/VISION.md`. Human review checks meaning and links before closing.
 
 ## Selective upstream updates
 

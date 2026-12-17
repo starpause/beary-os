@@ -1,3 +1,29 @@
+# BearyOS
+
+**A pocket muse charm for a phone you already own.**
+
+BearyOS is an independent fork of [Berrry OS](https://github.com/Berrry-Computer/berrry-os). We're designing an Android replacement launcher that feels like a dedicated companion. At rest, Beary Gal hangs out in a hand-drawn watercolor scene designed to hold up on grayscale e-ink. Pick up the phone to check the weather, start a timer or answer an agent's question.
+
+**Phase 0 · Product discovery.** The experience described here is our direction. The code still runs the inherited Berrry interface. Our first test phone is a Pixel 8. Longer term, we want to give retired phones a second life.
+
+## What we're building toward
+
+- **Use what's already there.** Try a Berrry app first, then look for an installed Android app. If neither fits, research Play Store options and offer **Create app** as the primary action and **Install Android app** as the alternative.
+- **Put agent quotas to work.** Keep a list of apps you want built. Let installed terminal agents work through it across hourly, weekly and monthly usage windows. Check progress and answer questions from the launcher. The goal is to support different providers without tying the experience to one CLI.
+- **Build with the owner.** Use the Interpretable Context Methodology (ICM) for BearyOS and the apps it helps create. Write down the goal, surface unanswered questions, agree on what success looks like and check the result against that agreement.
+
+## Start here
+
+- Read the [product vision](icm-workspace/records/VISION.md) or join [product discovery](icm-workspace/records/Q0.md).
+- Contributors and agents can start in the [ICM workspace](icm-workspace/AGENTS.md) and check [Phase 0 progress](icm-workspace/records/P0.md). Git tracks requirements, decisions and validation evidence alongside the code.
+- See the [baseline and local tests](icm-workspace/records/L0.md) and [architecture audit](icm-workspace/records/A0.md). We plan to reuse the shared engine and host capabilities while redesigning the interface. The [working agreement](icm-workspace/CONTEXT.md) describes how to bring in selected upstream changes.
+
+---
+
+## Upstream documentation
+
+The original Berrry OS README follows. Its installer, repository links and feature descriptions refer to upstream Berrry OS.
+
 # Berrry OS
 
 [Set up Berrry OS or plan a custom install with an agent](https://berrry-computer.github.io/berrry-os/)
