@@ -42,6 +42,10 @@ Copyright notices are preserved in the vendored files; `ws` ships its own
 - `install/berrry.png` is the Berrry Computer logo from [strawberry.computer](https://strawberry.computer/api/images/cef3525bfa89a427d8a9e56e562bb96db0e3a5e136a0e9fa1b9c8c0a73921d55).
 - [Space Grotesk](https://github.com/google/fonts/tree/main/ofl/spacegrotesk) (`install/space-grotesk.ttf`) is by the Space Grotesk Project Authors, under the [SIL Open Font License 1.1](install/OFL.txt).
 
+### BearyOS launcher design study
+
+[Gaegu Regular](https://fonts.gstatic.com/s/gaegu/v23/TuGfUVB6Up9NU6ZL.ttf) and [Gaegu Bold](https://fonts.gstatic.com/s/gaegu/v23/TuGSUVB6Up9NU573jvw7.ttf) from Google Fonts, copyright 2018 The Gaegu Project Authors. The unmodified TrueType files in `icm-workspace/references/launcher/` are used for offline design previews under the [SIL Open Font License 1.1](icm-workspace/references/launcher/Gaegu-OFL.txt).
+
 ### Fonts vendored under `testbed/fonts/`
 
 | File | Font | License | Upstream |

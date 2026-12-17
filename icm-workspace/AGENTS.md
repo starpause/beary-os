@@ -8,7 +8,7 @@ This is the fork's planning workspace. Read [upstream instructions](../CLAUDE.md
 | Understand the product | [Intent](records/VISION.md) |
 | Answer discovery questions | [Interview](records/Q0.md) |
 | Add character animations | [Local reference folder](references/muse/CONTEXT.md) |
-| Compare launcher navigation | [Study](references/launcher/CONTEXT.md) · [Open board](references/launcher/index.html) |
+| Compare launcher navigation | [Study](references/launcher/CONTEXT.md) · [Navigation](references/launcher/index.html#navigation) · [Font picker](references/launcher/index.html) |
 | Review the first Beary Gal drawings | [Character and home screens](references/beary-gal/CONTEXT.md) |
 | Compare Muse references and proposed poses | [Study](records/A1.md) and [states](records/D5.md) |
 | Review character gestures | [D3](records/D3.md) |
