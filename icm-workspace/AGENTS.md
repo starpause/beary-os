@@ -7,6 +7,9 @@ This is the fork's planning workspace. Read [upstream instructions](../CLAUDE.md
 | Resume or review the milestone | [Phase 0](records/P0.md) |
 | Understand the product | [Intent](records/VISION.md) |
 | Answer discovery questions | [Interview](records/Q0.md) |
+| Add character animations | [Local reference folder](references/muse/CONTEXT.md) |
+| Review character gestures | [D3](records/D3.md) |
+| Review agent setup, quotas and permissions | [D4](records/D4.md) |
 | Locate UI boundaries | [Architecture audit](records/A0.md) |
 | Reproduce the baseline or test a device | [Lab notebook](records/L0.md) |
 | Review the proposed first experiment | [Decision D1](records/D1.md) |

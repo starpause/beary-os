@@ -19,9 +19,17 @@ Source is the founder's Phase 0 brief and [discovery answers](Q0.md), 2026-12-17
 - R10. Apply ICM to each requested app. Capture intent, clarify gaps, agree on acceptance criteria and keep decisions and validation with the build.
 - R11. Let [unattended app builds](D2.md) run tests, commit locally, switch providers when quota runs out and pick up the next ready item. Different agents can own successive ICM steps.
 - R12. Maintain a list of all available models and their strengths. Match each step to a suitable model or run a deterministic procedure without one. See [proposed quota selection](D2.md).
+- R13. Beary Gal communicates primarily through expression and movement. She embodies the active agent and manages subagents when present. She has no independent daily agenda by default. Her usual work is helping prioritize and build the owner's app list.
+- R14. Responding to the user, including understanding intent, and executing due one-off reminders or recurring scheduled jobs both take priority over background builds. Preserve progress for resumption. The order between simultaneous foreground and scheduled work remains open.
+- R15. Keep home mostly artwork with controls revealed on demand. The scene responds to time, weather and location. Use animation on capable displays and a readable still per state on e-ink. Make pending input obvious even with controls hidden.
+- R16. Support typing and voice input. Allow direct interaction with Beary Gal. Reserve rubbing or petting as an Easter egg. The tap action remains open.
+- R17. Start with terminal agents running on the phone. Guide the owner through connecting one early in onboarding. Remote agents can come later. Calls and messaging are low priority for a secondary device.
+- R18. Give the owner control over sensitive access and ask about secrets. Respect normal screen timeout on battery. Support extended ambient display while plugged in for debugging. Battery optimization is secondary.
 
 ## Interface proposals
 
+- [Test tap and hold gestures](D3.md) and compare local solar timing with always-dark styling.
+- Bundle Beary Gal with the OS and keep optional characters in separate versioned repositories for customization, sharing and backup. Review rights before distribution.
 - Show quota status on the home screen. Test whether it competes with Beary Gal for attention.
 - Present agent status and selectable replies as cards. Compare a layer over the existing terminal with a replacement terminal app. Decide how to handle free-form input and unfamiliar prompts.
 
