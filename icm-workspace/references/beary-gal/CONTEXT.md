@@ -12,5 +12,10 @@ Imagegen concept studies, 2026-12-17. Use the original character for the first s
 2. [Color phone compositions](window-v1.png) — day at rest and night with three requests.
 3. [Grayscale compositions](ink-v1.png) — daytime work and nighttime questions. Stronger contours and simplified bedding.
 
+4. [Android window seat v2](window-v2.png) — soften the scenery into pale washes, remove props and patterns, keep the foreground linework and approximately the same scale. Preserve open sky for a possible quota display. Hide both tails.
+
+## Character rule
+In a front-facing seated pose the body hides the tail, even with the head tilted. Only show a glimpse when the torso turns far enough toward a three-quarter view. Earlier v1 drawings are historical references for expression and composition only.
+
 ## Check
-Awaiting owner review. Does Desk read as focused or angry? Does Question invite a reply? Is the window seat a place you would like to revisit? Review the mouth and paw consistency before production. The sky and poses vary independently. The painted 3 is illustrative. Render the actual count separately. These are flattened studies with no live controls, font selection, battery measurements or device tests.
+Owner approved the Desk expression and cozy window seat direction on 2026-12-17. Review whether v2 keeps enough sense of place. Character size remains open. Review the mouth and paw consistency before production. The sky and poses vary independently. The painted 3 is illustrative. Render the actual count separately. These are flattened studies with no live controls, font selection, battery measurements or device tests.
