@@ -84,18 +84,22 @@ header a{font-size:14px;color:#73382c;margin:0 10px}
 .type .hand .bubble text{font-weight:bold;font-size:52px}
 .type .labelled button{border-radius:5cqw}
 .type .labelled button:hover{background:#fff3}
-.picker{position:absolute;inset:auto 0 0;padding:5cqw 5cqw 6cqw;background:#fffbf2;color:#4a3026;border-radius:7cqw 7cqw 0 0;font:4cqw/1.35 system-ui;z-index:6;box-shadow:0 -2px 12px #4b210e12}
+.picker{position:absolute;inset:auto 0 0;padding:5cqw 5cqw 6cqw;background:#fffbf2;color:#4a3026;border-radius:7cqw 7cqw 0 0;font:4.4cqw/1.25 var(--face);z-index:6;box-shadow:0 -2px 12px #4b210e12}
 .picker h3{font:6.6cqw/1.2 var(--face);text-align:center}.hand .picker h3{font-weight:bold;font-size:7.5cqw}
-.picker p{text-align:center;font-size:3.9cqw;margin-top:1cqw}
+.picker p{text-align:center;font-size:4.3cqw;margin-top:1cqw}
+.hand .picker,.hand .picker p{font-size:5cqw}
+.hand .picker .primary{font-size:5.8cqw}
+.type .nightCount{position:absolute;left:22%;top:17%;width:55%;height:51%;display:grid;place-content:center;background:#271422;color:#ecaf66;border-radius:50%;font-size:14cqw;line-height:1}
+.hand .nightCount{font-weight:bold;font-size:17cqw}
 .picker div{display:flex;gap:3cqw;margin:4cqw 0}
 .picker button{flex:1;border-radius:4cqw;min-height:13cqw;border:1px solid #b59b87}
 .picker [aria-pressed=true]{background:#fce5cf;color:#662a20;border:2px solid #963e27}
-.picker [aria-pressed=true]:before{content:'✓ ';font:600 4cqw system-ui}
-.picker button[data-face=classic]{font:5.5cqw Georgia,serif}
-.picker button[data-face=hand]{font:bold 7cqw Gaegu,system-ui}
+.picker [aria-pressed=true]:before{content:'✓ ';font-weight:bold}
+.picker button[data-face]{font-size:5.5cqw;font-weight:bold}
+.hand .picker button[data-face]{font-size:6.5cqw}
 .picker .primary{width:100%;font-weight:600;font-size:4.7cqw}
 .picker .later{width:100%;border:none;min-height:9cqw;margin-top:1cqw}
-.picking .bear,.picking .bubble,.picking .dock{visibility:hidden}
+.picking .bear,body:not(.night) .picking .bubble,.picking .dock{visibility:hidden}
 .picking .clock{top:6%}
 .picking .hud{display:none}
 .picking{background-size:200% 100%;background-position:left center}
@@ -146,7 +150,7 @@ function home(i){
  '<div class="dock appsbar">'+[dark?'Notes':'Weather','Timer','Apps','Workshop'].map(k=>button(k,icon(k)+k)).join('')+'</div><div class="dock">'+button('Search',icon('Search')+'<span>Search apps</span>','search')+'</div>',
  '<div class="dock labelled">'+fixed+'</div>']
  const bubble='<svg viewBox="0 0 92 90"><g fill="#fff3da" stroke="#653c2d" stroke-width="2.5"><path d="M18 53Q-3 43 13 26Q10 12 29 12Q40 -3 58 10Q76 7 78 25Q98 40 80 52Q79 66 60 66Q46 79 33 65Q17 68 18 53Z"/><circle cx="20" cy="74" r="5"/><circle cx="10" cy="85" r="2"/></g><text x="46" y="52" font-size="42" font-family="Georgia" text-anchor="middle" fill="#633827">3</text></svg>'
- return '<div class="clock">'+(dark?'9:42':'8:16')+'<span>Thu, Dec 17</span></div>'+(hud?button('Workshop','64% left · 2h','hud'):'')+button('Ask','','bear')+button('Attention',dark?'':bubble,'bubble')+choices[i]
+ return '<div class="clock">'+(dark?'9:42':'8:16')+'<span>Thu, Dec 17</span></div>'+(hud?button('Workshop','64% left · 2h','hud'):'')+button('Ask','','bear')+button('Attention',dark?(typeMode?'<span class="nightCount">3</span>':''):bubble,'bubble')+choices[i]
 }
 const item=(key,a,b)=>button(key,'<span><b>'+a+'</b><em>'+b+'</em></span>›','item')
 const requests=[['Rain journal','Which view opens first?','Calendar','Timeline'],['Pocket radio','Allow access to this project folder?','Allow once','Deny'],['Tea timer','Choose the finish cue','Chime','Silent']]
@@ -237,8 +241,9 @@ function setup(){
  const p=$('#sample')
  p.className='phone '+face+(picking?' picking':'')
  p.innerHTML=home(3)
+ if(picking)p.querySelector(".bubble").disabled=true
  if(!picking){wire(p,3);panel(p,screen);return}
- p.innerHTML+='<section class="picker"><h3>Pick your lettering</h3><p>Try a font to change the clock.</p><p>BearyOS Settings → Appearance</p><div><button data-face="classic">Classic</button><button data-face="hand">Gaegu</button></div><button class="primary">Use this style</button><button class="later">Maybe later</button></section>'
+ p.innerHTML+='<section class="picker"><h3>Pick your lettering</h3><p>Tap a style to preview it here.</p><p>BearyOS Settings → Appearance</p><div><button data-face="classic">Classic</button><button data-face="hand">Gaegu</button></div><button class="primary">Use this style</button><button class="later">Maybe later</button></section>'
  p.onpointerdown=p.onpointerup=p.onpointermove=p.onpointercancel=p.onclick=null
  const choose=v=>{
  face=v;p.classList.toggle('hand',v==='hand')

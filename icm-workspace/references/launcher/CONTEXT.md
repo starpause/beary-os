@@ -17,19 +17,19 @@ Show one variant at a time without instructions. Ask someone to start a timer, f
 
 ## Lettering study
 
-The [first-run preview](lettering.png) tries Gaegu first. Compare both faces throughout the five screens, including [nighttime approvals](lettering-night.png). Pick either face to change the clock and heading immediately. Use this style saves a browser-local preference where available. Maybe later leaves the previous choice intact. Reopen Appearance to change it. The night bubble numeral is painted into v4, unlike the daytime sample.
+The [first-run preview](lettering.png) tries Gaegu first. Compare both faces throughout the five screens, including [nighttime lettering](lettering-night.png). Pick either face to change the clock and heading immediately. Use this style saves a browser-local preference where available. Maybe later leaves the previous choice intact. Reopen Appearance to change it. The night preview overlays a live numeral on the painted count. Both font options, instructions and actions inherit the selected face throughout the picker.
 
 The mock uses Georgia or the browser serif fallback and bundled Gaegu Regular and Bold. See [license](Gaegu-OFL.txt). The Web preview adjusts Gaegu sizes to compensate for its smaller letters. For a native trial, review [font loading and fallback](../../../engine/raster.c), test both weights, missing glyphs, mixed scripts and long strings on Pixel 8 and e-ink. Preserve monospace for code, commands and file paths. External Android apps control their own typography.
 
 ## Setup and Settings
 
-Owner liked Gaegu on 2026-12-17. Proposed flow for [D6](../../records/D6.md) previews Gaegu first. Select Classic or Gaegu on the first phone, watch the clock change, then select Use this style. The other phones are fixed references. Change font opens the picker directly. Inside the first phone, follow Apps → BearyOS Settings → Appearance → Lettering. Cancel preserves the previous selection.
+Owner liked Gaegu on 2026-12-17. Proposed flow for [D6](../../records/D6.md) previews Gaegu first. Select Classic or Gaegu on the first phone, watch the clock and entire dialog change, then select Use this style. The other phones are fixed references. Change font opens the picker directly. Inside the first phone, follow Apps → BearyOS Settings → Appearance → Lettering. Cancel preserves the previous selection.
 
 [What will you make?](create.png) previews two paths. Build an app starts with a task, Customize BearyOS starts with a desired change. Maybe later goes home. Search stays in Apps. Replay setup returns to the beginning. This study skips agent connection and stops at a local idea preview. Real creation still needs onboarding, existing-app checks and an agreed brief.
 
 ## Phone font references
 
-Keep two choices during setup. Compare these candidates later on devices with authorized copies. No manufacturer fonts are bundled or assumed to be redistributable.
+Keep two choices during setup. Compare these candidates later on devices with authorized copies. The Galaxy Store offers device downloads and LG documents device choices. Neither source establishes redistribution rights. Keep these fonts as references only. [Gaegu’s OFL](https://raw.githubusercontent.com/google/fonts/main/ofl/gaegu/OFL.txt) permits bundling with copyright and license retained. Classic uses an installed serif. Do not package Georgia without appropriate rights.
 
 - Samsung Galaxy Store lists [Cool Jazz](https://galaxystore.samsung.com/detail/com.monotype.android.font.cooljazz?cntyCd=USA), [Rosemary](https://galaxystore.samsung.com/detail/com.monotype.android.font.rosemary?langCd=en) and [Choco cooky](https://galaxystore.samsung.com/detail/com.monotype.android.font.chococooky?langCd=en). Start with Cool Jazz to test Samsung's legibility claim.
 - The [LG display guide](https://www.lg.com/us/mobile-phones/VK815/Userguide/235.html) and [LG G3 walkthrough](https://phoneradar.com/lg-g3-faq-tips-tricks/) list Coffee, Foxrain and Travel. Check samples before classifying them by style.
